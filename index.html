@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>پلاک‌ایران | سامانه شماره‌گذاری خودروهای وارداتی</title>
+<meta name="description" content="ثبت درخواست شماره‌گذاری خودروهای وارداتی: پلاک ملی، گذر موقت، منطقه آزاد و ترانزیت؛ راهنمای مدارک گمرکی، مسیر حمل از امارات به ایران، پیگیری درخواست و تخمین هزینه.">
+<meta name="theme-color" content="#0b1424">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1424'/%3E%3Crect x='9' y='21' width='46' height='23' rx='5' fill='none' stroke='%23d8a33c' stroke-width='3'/%3E%3Ctext x='32' y='38' font-family='Arial' font-size='14' fill='%23d8a33c' text-anchor='middle'%3EIR%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="#/home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34" role="img" aria-label="پلاک‌ایران">
+          <rect x="3" y="9" width="34" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2.6"/>
+          <path d="M12 15v10M12 20h4M16 15v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" opacity=".85"/>
+          <circle cx="27" cy="17" r="1.6" fill="currentColor"/>
+          <circle cx="27" cy="23" r="1.6" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>پلاک‌ایران</strong>
+        <small>شماره‌گذاری خودروهای وارداتی</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="mainNav" aria-label="منوی اصلی">
+      <a href="#/home">خانه</a>
+      <a href="#/order">ثبت درخواست</a>
+      <a href="#/plates">انواع پلاک</a>
+      <a href="#/market">بازار اعضا</a>
+      <a href="#/route">مسیر واردات</a>
+      <a href="#/track">پیگیری</a>
+      <a href="#/marketing">معرفی و بازاریابی</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#/order" class="btn btn-gold btn-sm">شروع درخواست</a>
+      <button class="nav-toggle" id="navToggle" aria-label="باز کردن منو" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ==================== HOME ==================== -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">امارات → ایران · پلاک ملی و گذر موقت</span>
+          <h1>از گمرک دبی تا پلاک ایران، یک پرونده یکپارچه</h1>
+          <p class="lead">
+            مشخصات خودرو، مبدأ و مقصد، اطلاعات گمرکی و نوع پلاک درخواستی را یک‌جا ثبت کنید.
+            پرونده شما بررسی، برای اقدام گمرکی آماده و تا لحظه تحویل پلاک پیگیری می‌شود.
+          </p>
+          <div class="hero-cta">
+            <a href="#/order" class="btn btn-gold">ثبت درخواست شماره‌گذاری</a>
+            <a href="#/plates" class="btn btn-ghost">کدام پلاک برای من؟</a>
+          </div>
+          <ul class="hero-badges">
+            <li>پلاک ملی و گذر موقت</li>
+            <li>منطقه آزاد و ترانزیت</li>
+            <li>بارنامه و اظهارنامه گمرکی</li>
+          </ul>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-plate">
+            <div class="plate plate--national">
+              <span class="plate-band">IR</span>
+              <span class="plate-num">۱۲</span>
+              <span class="plate-letter">ب</span>
+              <span class="plate-digits">۴۵۶ ۷۸</span>
+            </div>
+            <div class="plate plate--temporary">
+              <span class="plate-band">گذر موقت</span>
+              <span class="plate-num">۳۳</span>
+              <span class="plate-letter">د</span>
+              <span class="plate-digits">۹۰۱ ۲۲</span>
+            </div>
+            <div class="plate plate--freezone">
+              <span class="plate-band">منطقه آزاد</span>
+              <span class="plate-num">۴۴</span>
+              <span class="plate-letter">س</span>
+              <span class="plate-digits">۲۳۴ ۵۶</span>
+            </div>
+          </div>
+          <p class="hero-note">پیش‌نمایش نمایشی است؛ شماره واقعی را راهور ناجا تخصیص می‌دهد.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="stat-strip">
+        <div class="stat"><strong>۴</strong><span>نوع پلاک وارداتی</span></div>
+        <div class="stat"><strong>۸</strong><span>مرحله تا تحویل پلاک</span></div>
+        <div class="stat"><strong>۳</strong><span>روش حمل از امارات</span></div>
+        <div class="stat"><strong>۱</strong><span>کد رهگیری برای همه مراحل</span></div>
+      </div>
+
+      <section class="block">
+        <header class="block-head">
+          <h2>خدماتی که پرونده شما را می‌بندد</h2>
+          <p>از بازرسی خودرو در امارات تا شماره‌گذاری در راهور؛ هر گام مستند و قابل پیگیری است.</p>
+        </header>
+        <div class="cards-grid cards-grid--3">
+          <article class="card">
+            <span class="card-num">۰۱</span>
+            <h3>تشکیل پرونده</h3>
+            <p>ثبت یک‌جای مشخصات مشتری، خودرو، مبدأ و مقصد و اطلاعات گمرکی با کد رهگیری.</p>
+          </article>
+          <article class="card">
+            <span class="card-num">۰۲</span>
+            <h3>انتخاب نوع پلاک</h3>
+            <p>مقایسه پلاک ملی، گذر موقت، منطقه آزاد و ترانزیت با شرایط، اعتبار و مدارک هرکدام.</p>
+          </article>
+          <article class="card">
+            <span class="card-num">۰۳</span>
+            <h3>کنترل مدارک گمرکی</h3>
+            <p>اظهارنامه، ترخیصیه، گواهی صادرات، بارنامه و گواهی مبدأ پیش از اقدام بررسی می‌شود.</p>
+          </article>
+          <article class="card">
+            <span class="card-num">۰۴</span>
+            <h3>مسیر حمل</h3>
+            <p>انتخاب بندر خروج در امارات و بندر ورودی در ایران، با روش حمل رو-رو یا کانتینر.</p>
+          </article>
+          <article class="card">
+            <span class="card-num">۰۵</span>
+            <h3>تخمین هزینه</h3>
+            <p>برآورد حقوق ورودی، مالیات، حمل و خدمات با فرض‌های قابل ویرایش و قابل استعلام.</p>
+          </article>
+          <article class="card">
+            <span class="card-num">۰۶</span>
+            <h3>پیگیری تا تحویل</h3>
+            <p>هشت وضعیت از «ثبت درخواست» تا «تحویل پلاک و مدارک» با کد رهگیری در دسترس است.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="block">
+        <header class="block-head block-head--row">
+          <div>
+            <h2>انواع پلاک برای خودرو وارداتی</h2>
+            <p>هر پلاک شرایط، اعتبار و مدارک خودش را دارد.</p>
+          </div>
+          <a href="#/plates" class="link-arrow">راهنمای کامل پلاک‌ها</a>
+        </header>
+        <div class="cards-grid cards-grid--4" id="homePlates"></div>
+      </section>
+
+      <section class="block block--dark">
+        <div class="block-inner">
+          <header class="block-head">
+            <h2>از درخواست تا پلاک در چهار حرکت</h2>
+            <p>فرم را پر می‌کنید، کارشناس بررسی می‌کند، پرونده گمرکی پیش می‌رود و پلاک صادر می‌شود.</p>
+          </header>
+          <ol class="flow">
+            <li><span class="flow-num">۱</span><h3>ثبت اطلاعات</h3><p>مشتری، خودرو، مسیر و مدارک گمرکی در یک فرم شش‌گامی.</p></li>
+            <li><span class="flow-num">۲</span><h3>بررسی کارشناس</h3><p>هم‌خوانی شماره شاسی، سال ساخت، ارزش گمرکی و نوع پلاک درخواستی.</p></li>
+            <li><span class="flow-num">۳</span><h3>اقدام گمرکی</h3><p>اظهار، ارزیابی، پرداخت حقوق ورودی و ترخیص یا انتقال به انبار گمرک.</p></li>
+            <li><span class="flow-num">۴</span><h3>شماره‌گذاری</h3><p>معاینه فنی، بیمه شخص ثالث، تشکیل پرونده راهور و تحویل پلاک.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="block">
+        <header class="block-head block-head--row">
+          <div>
+            <h2>مسیر امارات به ایران</h2>
+            <p>از فسخ ثبت در دبی تا ترخیص در بندرعباس یا بندرلنگه.</p>
+          </div>
+          <a href="#/route" class="link-arrow">مشاهده مسیر و چک‌لیست مدارک</a>
+        </header>
+        <div class="route-strip">
+          <div class="route-node"><span>مبدأ</span><strong>دبی / شارجه</strong><small>بازرسی و فسخ ثبت</small></div>
+          <div class="route-arrow" aria-hidden="true">←</div>
+          <div class="route-node"><span>بندر خروج</span><strong>جبل علی</strong><small>اظهارنامه صادراتی و بارنامه</small></div>
+          <div class="route-arrow" aria-hidden="true">←</div>
+          <div class="route-node"><span>بندر ورود</span><strong>بندرعباس</strong><small>اظهار و ارزیابی گمرکی</small></div>
+          <div class="route-arrow" aria-hidden="true">←</div>
+          <div class="route-node"><span>مقصد</span><strong>پلاک ایران</strong><small>ترخیص و شماره‌گذاری</small></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="cta-band">
+          <div>
+            <h2>شبکه اعضای واردات: فروشنده، خریدار، حمل و ترخیص‌کار</h2>
+            <p>هر صنف پروفایل می‌سازد، خودرو عرضه می‌کند یا درخواست می‌گذارد و مستقیم با هم در تماس‌اند.</p>
+          </div>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-gold" data-goto-tab="register">ثبت‌نام عضو</button>
+            <a href="#/market" class="btn btn-ghost">بازار اعضا</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <header class="block-head">
+          <h2>پرسش‌های رایج</h2>
+          <p>پاسخ کوتاه به پرتکرارترین سؤال‌ها درباره شماره‌گذاری خودرو وارداتی.</p>
+        </header>
+        <div class="faq" id="faqList"></div>
+      </section>
+
+      <section class="block">
+        <div class="cta-band">
+          <div>
+            <h2>پرونده خودروی وارداتی‌تان را همین حالا باز کنید</h2>
+            <p>اطلاعات را یک‌بار وارد کنید؛ کد رهگیری بگیرید و بقیه مسیر را با خیال راحت پیگیری کنید.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="#/order" class="btn btn-gold">ثبت درخواست</a>
+            <a href="#/track" class="btn btn-ghost">پیگیری با کد</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ==================== ORDER ==================== -->
+  <section class="view" id="view-order">
+    <div class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">فرم درخواست</span>
+        <h1>ثبت درخواست شماره‌گذاری</h1>
+        <p>شش گام کوتاه: مشتری، خودرو، مبدأ و مقصد، گمرک، نوع پلاک و بازبینی نهایی.</p>
+      </div>
+    </div>
+
+    <div class="wrap" id="wizardTop">
+      <div class="wizard-shell">
+        <div class="stepper" id="stepper" role="tablist" aria-label="گام‌های درخواست">
+          <button type="button" class="step" data-step="1"><span class="step-num">۱</span><span class="step-label">مشتری</span></button>
+          <button type="button" class="step" data-step="2"><span class="step-num">۲</span><span class="step-label">خودرو</span></button>
+          <button type="button" class="step" data-step="3"><span class="step-num">۳</span><span class="step-label">مبدأ و مقصد</span></button>
+          <button type="button" class="step" data-step="4"><span class="step-num">۴</span><span class="step-label">گمرک و مدارک</span></button>
+          <button type="button" class="step" data-step="5"><span class="step-num">۵</span><span class="step-label">نوع پلاک</span></button>
+          <button type="button" class="step" data-step="6"><span class="step-num">۶</span><span class="step-label">بازبینی</span></button>
+        </div>
+        <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+        <p class="step-count" id="stepCount">گام ۱ از ۶</p>
+
+        <form id="orderForm" novalidate>
+
+          <!-- step 1 -->
+          <div class="wizard-step" data-step="1">
+            <h2 class="step-title">اطلاعات مشتری</h2>
+            <p class="step-sub">مشخصات مالک یا نماینده قانونی که پرونده به نام او تشکیل می‌شود.</p>
+            <div class="grid grid--2">
+              <div class="field">
+                <label for="customerName">نام و نام خانوادگی <em>*</em></label>
+                <input class="input" id="customerName" name="customerName" type="text" autocomplete="name" placeholder="مثال: محمد رضایی">
+              </div>
+              <div class="field">
+                <label for="nationalId">کد ملی <em>*</em></label>
+                <input class="input" id="nationalId" name="nationalId" type="text" inputmode="numeric" maxlength="10" placeholder="۱۰ رقم">
+              </div>
+              <div class="field">
+                <label for="passportNo">شماره پاسپورت</label>
+                <input class="input" id="passportNo" name="passportNo" type="text" placeholder="برای مالک غیرایرانی">
+              </div>
+              <div class="field">
+                <label for="phone">شماره موبایل <em>*</em></label>
+                <input class="input" id="phone" name="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+              </div>
+              <div class="field">
+                <label for="email">ایمیل</label>
+                <input class="input" id="email" name="email" type="email" dir="ltr" placeholder="name@example.com">
+              </div>
+              <div class="field">
+                <label for="city">شهر / استان <em>*</em></label>
+                <input class="input" id="city" name="city" type="text" placeholder="مثال: تهران">
+              </div>
+              <div class="field field--full">
+                <label for="address">نشانی</label>
+                <textarea class="input" id="address" name="address" rows="2" placeholder="نشانی محل تحویل پلاک و مدارک"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- step 2 -->
+          <div class="wizard-step" data-step="2" hidden>
+            <h2 class="step-title">مشخصات خودرو</h2>
+            <p class="step-sub">دقیقاً همان اطلاعات شناسنامه خودرو و فاکتور فروشنده را وارد کنید.</p>
+            <div class="grid grid--2">
+              <div class="field">
+                <label for="make">برند <em>*</em></label>
+                <select class="input" id="make" name="make">
+                  <option value="">انتخاب کنید…</option>
+                  <option>تویوتا</option><option>لکسوس</option><option>نیسان</option><option>هوندا</option>
+                  <option>هیوندای</option><option>کیا</option><option>مرسدس بنز</option><option>بی‌ام‌و</option>
+                  <option>آئودی</option><option>فولکس‌واگن</option><option>پورشه</option><option>لندروور</option>
+                  <option>جیپ</option><option>شورولت</option><option>فورد</option><option>تسلا</option>
+                  <option>BYD</option><option>جیلی</option><option>چری</option><option>ام‌جی</option>
+                  <option>رنو</option><option>پژو</option><option>سایر</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="model">مدل <em>*</em></label>
+                <input class="input" id="model" name="model" type="text" placeholder="مثال: کرولا ۲۰۲۲">
+              </div>
+              <div class="field">
+                <label for="year">سال ساخت <em>*</em></label>
+                <input class="input" id="year" name="year" type="text" inputmode="numeric" maxlength="4" placeholder="۲۰۲۲">
+              </div>
+              <div class="field">
+                <label for="vin">شماره شاسی (VIN) <em>*</em></label>
+                <input class="input" id="vin" name="vin" type="text" dir="ltr" maxlength="17" placeholder="17 کاراکتر">
+              </div>
+              <div class="field">
+                <label for="engineNo">شماره موتور</label>
+                <input class="input" id="engineNo" name="engineNo" type="text" dir="ltr">
+              </div>
+              <div class="field">
+                <label for="color">رنگ</label>
+                <input class="input" id="color" name="color" type="text" placeholder="مثال: سفید صدفی">
+              </div>
+              <div class="field">
+                <label for="fuelType">نوع سوخت</label>
+                <select class="input" id="fuelType" name="fuelType">
+                  <option value="">انتخاب کنید…</option>
+                  <option>بنزینی</option><option>هیبرید</option><option>هیبرید برقی (PHEV)</option>
+                  <option>تمام‌برقی</option><option>دیزلی</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="engineCc">حجم موتور (سی‌سی)</label>
+                <input class="input" id="engineCc" name="engineCc" type="text" inputmode="numeric" placeholder="مثال: ۱۵۰۰">
+              </div>
+              <div class="field">
+                <label for="transmission">نوع گیربکس</label>
+                <select class="input" id="transmission" name="transmission">
+                  <option value="">انتخاب کنید…</option>
+                  <option>اتوماتیک</option><option>دستی</option><option>CVT</option><option>دو کلاچه</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bodyType">نوع بدنه</label>
+                <select class="input" id="bodyType" name="bodyType">
+                  <option value="">انتخاب کنید…</option>
+                  <option>سدان</option><option>شاسی‌بلند</option><option>هاچ‌بک</option>
+                  <option>کوپه</option><option>وانت</option><option>ون</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mileage">کارکرد (کیلومتر)</label>
+                <input class="input" id="mileage" name="mileage" type="text" inputmode="numeric" placeholder="مثال: ۳۵۰۰۰">
+              </div>
+            </div>
+          </div>
+
+          <!-- step 3 -->
+          <div class="wizard-step" data-step="3" hidden>
+            <h2 class="step-title">مبدأ و مقصد</h2>
+            <p class="step-sub">مسیر حمل خودرو را از کشور مبدأ تا گمرک مقصد در ایران مشخص کنید.</p>
+            <div class="grid grid--2">
+              <div class="field">
+                <label for="originCountry">کشور مبدأ <em>*</em></label>
+                <select class="input" id="originCountry" name="originCountry">
+                  <option value="">انتخاب کنید…</option>
+                  <option selected>امارات متحده عربی</option>
+                  <option>عمان</option><option>قطر</option><option>ترکیه</option><option>کره جنوبی</option>
+                  <option>ژاپن</option><option>چین</option><option>آلمان</option><option>آمریکا</option>
+                  <option>کانادا</option><option>اروپا (سایر)</option><option>سایر</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="originCity">شهر / امیرنشین مبدأ</label>
+                <input class="input" id="originCity" name="originCity" type="text" list="uaeCities" placeholder="مثال: دبی">
+                <datalist id="uaeCities">
+                  <option>دبی</option><option>ابوظبی</option><option>شارجه</option>
+                  <option>عجمان</option><option>رأس‌الخیمه</option><option>فجیره</option>
+                  <option>ام‌القیوین</option>
+                </datalist>
+              </div>
+              <div class="field">
+                <label for="originPort">بندر / گمرک خروج <em>*</em></label>
+                <select class="input" id="originPort" name="originPort">
+                  <option value="">انتخاب کنید…</option>
+                  <option selected>جبل علی (دبی)</option>
+                  <option>بندر رشید (دبی)</option>
+                  <option>خورفکان (شارجه)</option>
+                  <option>بندر خلیفه (ابوظبی)</option>
+                  <option>بندر صحار (عمان)</option>
+                  <option>مرز زمینی بازرگان (ترکیه)</option>
+                  <option>مرز زمینی آستارا (آذربایجان)</option>
+                  <option>مرز زمینی دوغارون (افغانستان)</option>
+                  <option>سایر</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="transitCountries">کشورهای ترانزیت</label>
+                <input class="input" id="transitCountries" name="transitCountries" type="text" placeholder="در صورت حمل زمینی؛ مثال: عمان، ترکیه">
+              </div>
+              <div class="field">
+                <label for="shippingMethod">روش حمل <em>*</em></label>
+                <select class="input" id="shippingMethod" name="shippingMethod">
+                  <option value="">انتخاب کنید…</option>
+                  <option selected>کشتی رو-رو (RoRo)</option>
+                  <option>کانتینر ۴۰ فوت</option>
+                  <option>حمل زمینی (ترانزیت)</option>
+                  <option>حمل هوایی</option>
+                  <option>هنوز مشخص نیست</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="destPort">بندر / مرز ورودی به ایران <em>*</em></label>
+                <select class="input" id="destPort" name="destPort">
+                  <option value="">انتخاب کنید…</option>
+                  <option selected>بندرعباس (شهید رجایی)</option>
+                  <option>بندرلنگه</option>
+                  <option>بوشهر</option>
+                  <option>بندر امام خمینی</option>
+                  <option>بندر انزلی</option>
+                  <option>مرز آستارا</option>
+                  <option>مرز بازرگان</option>
+                  <option>مرز مهران</option>
+                  <option>مرز شلمچه</option>
+                  <option>سایر</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="destCustoms">گمرک مقصد / محل ترخیص <em>*</em></label>
+                <select class="input" id="destCustoms" name="destCustoms">
+                  <option value="">انتخاب کنید…</option>
+                  <option selected>گمرک بندرعباس</option>
+                  <option>گمرک شهید رجایی</option>
+                  <option>گمرک بندرلنگه</option>
+                  <option>گمرک بوشهر</option>
+                  <option>گمرک بندر امام خمینی</option>
+                  <option>گمرک تهران</option>
+                  <option>گمرک فرودگاه امام خمینی</option>
+                  <option>گمرک ارس</option>
+                  <option>گمرک کیش</option>
+                  <option>گمرک قشم</option>
+                  <option>سایر</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="warehouse">نگهداری در انبار گمرک</label>
+                <select class="input" id="warehouse" name="warehouse">
+                  <option value="">انتخاب کنید…</option>
+                  <option value="no">خیر — ترخیص مستقیم</option>
+                  <option value="yes">بله — انتقال به انبار گمرک</option>
+                </select>
+              </div>
+              <div class="field" id="warehouseNameField" hidden>
+                <label for="warehouseName">نام انبار گمرک</label>
+                <input class="input" id="warehouseName" name="warehouseName" type="text" placeholder="مثال: انبار گمرک بندرعباس">
+              </div>
+            </div>
+            <p class="hint">
+              برای خودروهای وارداتی از امارات، مسیر دریایی (RoRo یا کانتینر) رایج‌ترین گزینه است.
+              مسیر زمینی نیازمند مجوز ترانزیت و هماهنگی گمرکی جداگانه است.
+            </p>
+          </div>
+
+          <!-- step 4 -->
+          <div class="wizard-step" data-step="4" hidden>
+            <h2 class="step-title">اطلاعات گمرکی و مدارک</h2>
+            <p class="step-sub">شماره‌های گمرکی را از برگ‌های رسمی کپی کنید؛ هر عدد بعداً در پرونده استفاده می‌شود.</p>
+            <div class="grid grid--2">
+              <div class="field">
+                <label for="exportCertNo">شماره گواهی صادرات (Export Certificate)</label>
+                <input class="input" id="exportCertNo" name="exportCertNo" type="text" dir="ltr" placeholder="شماره شهادة التصدير">
+              </div>
+              <div class="field">
+                <label for="exportCertDate">تاریخ گواهی صادرات</label>
+                <input class="input" id="exportCertDate" name="exportCertDate" type="date">
+              </div>
+              <div class="field">
+                <label for="billOfLading">شماره بارنامه (B/L یا بلیت RoRo)</label>
+                <input class="input" id="billOfLading" name="billOfLading" type="text" dir="ltr">
+              </div>
+              <div class="field">
+                <label for="invoiceValue">ارزش فاکتور خرید</label>
+                <div class="input-group">
+                  <input class="input" id="invoiceValue" name="invoiceValue" type="text" inputmode="numeric" placeholder="مثال: ۲۵۰۰۰">
+                  <select class="input input--slim" id="invoiceCurrency" name="invoiceCurrency">
+                    <option>USD</option><option>AED</option><option>EUR</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="customsValue">ارزش گمرکی اظهارشده (دلار)</label>
+                <input class="input" id="customsValue" name="customsValue" type="text" inputmode="numeric" placeholder="مثال: ۲۴۰۰۰">
+              </div>
+              <div class="field">
+                <label for="declarationNo">شماره اظهارنامه گمرکی ایران</label>
+                <input class="input" id="declarationNo" name="declarationNo" type="text" dir="ltr" placeholder="شماره اظهارنامه در سامانه گمرک">
+              </div>
+              <div class="field">
+                <label for="arrivalDate">تاریخ ورود به گمرک ایران</label>
+                <input class="input" id="arrivalDate" name="arrivalDate" type="date">
+              </div>
+              <div class="field">
+                <label for="dutiesStatus">وضعیت حقوق ورودی و عوارض</label>
+                <select class="input" id="dutiesStatus" name="dutiesStatus">
+                  <option value="">انتخاب کنید…</option>
+                  <option>پرداخت نشده</option>
+                  <option>در حال ارزیابی</option>
+                  <option>پرداخت شده (ترخیص قطعی)</option>
+                  <option>پرداخت جزئی / تضمین</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="clearanceNo">شماره ترخیصیه</label>
+                <input class="input" id="clearanceNo" name="clearanceNo" type="text" dir="ltr">
+              </div>
+              <div class="field">
+                <label for="customsNotes">توضیحات گمرکی</label>
+                <textarea class="input" id="customsNotes" name="customsNotes" rows="2" placeholder="هر نکته‌ای که کارشناس باید بداند"></textarea>
+              </div>
+            </div>
+
+            <div class="check-row">
+              <label class="check"><input type="checkbox" id="chkInvoice"><span>فاکتور خرید / پروفرما موجود است</span></label>
+              <label class="check"><input type="checkbox" id="chkOriginCert"><span>گواهی مبدأ (Certificate of Origin) موجود است</span></label>
+              <label class="check"><input type="checkbox" id="chkInsurance"><span>بیمه‌نامه محموله موجود است</span></label>
+            </div>
+
+            <div class="field">
+              <label for="docFiles">بارگذاری تصویر مدارک</label>
+              <input class="input input--file" id="docFiles" type="file" accept="image/*,application/pdf" multiple>
+              <p class="hint">در این نسخه نمایشی فقط نام فایل‌ها در همین مرورگر ذخیره می‌شود؛ ارسال فایل به سرور نیازمند سرویس آپلود است.</p>
+              <ul class="doc-list" id="docList"></ul>
+            </div>
+          </div>
+
+          <!-- step 5 -->
+          <div class="wizard-step" data-step="5" hidden>
+            <h2 class="step-title">نوع پلاک درخواستی</h2>
+            <p class="step-sub">یک گزینه را انتخاب کنید؛ شرایط و مدارک هر پلاک پایین همان کارت آمده است.</p>
+
+            <div class="plate-picker">
+              <div class="plate-options" id="plateOptions"></div>
+              <aside class="plate-aside">
+                <p class="aside-title">پیش‌نمایش پلاک</p>
+                <div class="plate-preview" id="livePlate"></div>
+                <p class="hint">این پیش‌نمایش نمایشی است؛ فرمت و شماره نهایی را راهور ناجا تعیین می‌کند.</p>
+              </aside>
+            </div>
+
+            <div id="plateError" class="field-error field-error--block"></div>
+
+            <div class="grid grid--2">
+              <div class="field" id="tempBox" hidden>
+                <label for="tempMonths">مدت درخواستی گذر موقت</label>
+                <select class="input" id="tempMonths" name="tempMonths">
+                  <option value="">انتخاب کنید…</option>
+                  <option>۳ ماه</option>
+                  <option>۶ ماه</option>
+                  <option>۱۲ ماه (با تأیید مرجع)</option>
+                </select>
+              </div>
+              <div class="field field--full">
+                <label for="plateNote">توضیح درخواست</label>
+                <textarea class="input" id="plateNote" name="plateNote" rows="3" placeholder="مثال: خودرو برای استفاده شخصی و تردد در استان هرمزگان وارد شده است."></textarea>
+              </div>
+            </div>
+
+            <label class="check check--wide">
+              <input type="checkbox" id="chkUndertaking">
+              <span>تعهد می‌دهم اطلاعات واردشده صحیح است و در صورت درخواست گذر موقت، خودرو را تا پایان مهلت مجاز از کشور خارج کنم.</span>
+            </label>
+          </div>
+
+          <!-- step 6 -->
+          <div class="wizard-step" data-step="6" hidden>
+            <h2 class="step-title">بازبینی و ارسال</h2>
+            <p class="step-sub">یک بار همه اطلاعات را مرور کنید؛ پس از ارسال، کد رهگیری صادر می‌شود.</p>
+            <div id="reviewBox" class="review"></div>
+            <label class="check check--wide">
+              <input type="checkbox" id="chkConfirm">
+              <span>صحّت اطلاعات بالا را تأیید می‌کنم و می‌دانم شرایط گمرکی و شماره‌گذاری تابع آخرین مقررات جاری است.</span>
+            </label>
+          </div>
+
+          <div class="wizard-nav">
+            <button type="button" class="btn btn-ghost" id="prevBtn" hidden>مرحله قبل</button>
+            <div class="spacer"></div>
+            <button type="button" class="btn btn-gold" id="nextBtn">مرحله بعد</button>
+            <button type="submit" class="btn btn-gold" id="submitBtn" hidden>ارسال درخواست و دریافت کد</button>
+          </div>
+        </form>
+
+        <div class="success" id="successPanel" hidden>
+          <div class="success-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 12.5l5 5L20 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2>درخواست شما ثبت شد</h2>
+          <p>کد رهگیری زیر را نگه دارید؛ با همین کد وضعیت پرونده را پیگیری کنید.</p>
+          <div class="code-box">
+            <span id="successCode">—</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="copyCodeBtn">کپی کد</button>
+          </div>
+          <div id="successSummary" class="success-summary"></div>
+          <div class="success-actions">
+            <a class="btn btn-gold" id="trackLink" href="#/track">پیگیری پرونده</a>
+            <button type="button" class="btn btn-ghost" id="newOrderBtn">درخواست جدید</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PLATES ==================== -->
+  <section class="view" id="view-plates">
+    <div class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">راهنمای پلاک</span>
+        <h1>کدام پلاک برای خودروی وارداتی من صادر می‌شود؟</h1>
+        <p>چهار مسیر اصلی صدور پلاک برای خودروهای وارداتی، با شرط، اعتبار و مدارک هرکدام.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="cards-grid cards-grid--2" id="platesGrid"></div>
+
+      <section class="block">
+        <header class="block-head">
+          <h2>جدول مقایسه</h2>
+          <p>یک نگاه سریع برای انتخاب مسیر درست.</p>
+        </header>
+        <div class="table-wrap">
+          <table class="table" id="platesTable">
+            <thead>
+              <tr>
+                <th>نوع پلاک</th>
+                <th>اعتبار</th>
+                <th>تردد در کشور</th>
+                <th>مدارک کلیدی</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="notice">
+          <h3>نکته مهم پیش از انتخاب</h3>
+          <p>
+            شرایط صدور پلاک برای خودروهای وارداتی تابع آخرین مصوبات دولت، گمرک ایران و راهور ناجا است و
+            می‌تواند با هر سال و هر بخشنامه تغییر کند. اطلاعات این صفحه راهنمای عمومی است؛ پیش از هر پرداخت،
+            شرط نهایی را از گمرک مقصد و مرکز شماره‌گذاری استعلام بگیرید.
+          </p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ==================== ROUTE ==================== -->
+  <section class="view" id="view-route">
+    <div class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">مسیر واردات</span>
+        <h1>از امارات تا پلاک ایران، گام به گام</h1>
+        <p>هشت گام عملی، فهرست مدارک دو طرف مسیر و یک برآوردکننده ساده هزینه.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="block">
+        <header class="block-head">
+          <h2>گام‌های مسیر</h2>
+          <p>زمان‌های اعلام‌شده تقریبی‌اند و به بندر، فصل و صف گمرک بستگی دارد.</p>
+        </header>
+        <ol class="timeline" id="routeTimeline"></ol>
+      </section>
+
+      <section class="block">
+        <header class="block-head">
+          <h2>چک‌لیست مدارک</h2>
+          <p>هر مورد را که آماده کردید، تیک بزنید؛ وضعیت در همین مرورگر ذخیره می‌شود.</p>
+        </header>
+        <div class="grid grid--2">
+          <div class="checklist-box">
+            <h3>سمت امارات</h3>
+            <div id="uaeDocs"></div>
+          </div>
+          <div class="checklist-box">
+            <h3>سمت ایران</h3>
+            <div id="iranDocs"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="estimator">
+          <header class="block-head">
+            <h2>برآورد هزینه ورود خودرو</h2>
+            <p>محاسبه تقریبی؛ همه نرخ‌ها قابل ویرایش‌اند و سند رسمی محسوب نمی‌شوند.</p>
+          </header>
+          <form id="estimateForm" class="grid grid--3" novalidate>
+            <div class="field">
+              <label for="estValue">ارزش گمرکی خودرو (دلار)</label>
+              <input class="input" id="estValue" type="text" inputmode="numeric" value="25000">
+            </div>
+            <div class="field">
+              <label for="estDuty">درصد حقوق ورودی (٪)</label>
+              <input class="input" id="estDuty" type="text" inputmode="numeric" value="60">
+            </div>
+            <div class="field">
+              <label for="estVat">مالیات بر ارزش افزوده (٪)</label>
+              <input class="input" id="estVat" type="text" inputmode="numeric" value="10">
+            </div>
+            <div class="field">
+              <label for="estShip">حمل و بیمه محموله (دلار)</label>
+              <input class="input" id="estShip" type="text" inputmode="numeric" value="1800">
+            </div>
+            <div class="field">
+              <label for="estService">کارگزار، پلاک و خدمات (دلار)</label>
+              <input class="input" id="estService" type="text" inputmode="numeric" value="700">
+            </div>
+            <div class="field">
+              <label for="estRate">نرخ ارز (تومان برای هر دلار)</label>
+              <input class="input" id="estRate" type="text" inputmode="numeric" value="110000">
+            </div>
+            <div class="field field--full">
+              <button type="submit" class="btn btn-gold">محاسبه</button>
+            </div>
+          </form>
+          <div class="estimate-out" id="estOut"></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <header class="block-head">
+          <h2>روش‌های حمل</h2>
+          <p>انتخاب روش حمل روی زمان و هزینه نهایی اثر مستقیم دارد.</p>
+        </header>
+        <div class="cards-grid cards-grid--3">
+          <article class="card">
+            <h3>کشتی رو-رو (RoRo)</h3>
+            <p>خودرو روی تریلی وارد کشتی و از بندر خروج به بندر ورودی منتقل می‌شود؛ رایج‌ترین و کم‌هزینه‌ترین روش.</p>
+            <p class="card-meta">مناسب خودروهای سالم و قابل حرکت</p>
+          </article>
+          <article class="card">
+            <h3>کانتینر ۴۰ فوت</h3>
+            <p>خودرو داخل کانتینر مهار می‌شود؛ حفاظت بیشتر در مسیر اما هزینه و زمان بارگیری بالاتر.</p>
+            <p class="card-meta">مناسب خودروهای گران‌قیمت یا غیرقابل حرکت</p>
+          </article>
+          <article class="card">
+            <h3>حمل زمینی (ترانزیت)</h3>
+            <p>از مسیر کشورهای واسط انجام می‌شود و به مجوز ترانزیت، بیمه و هماهنگی گمرکی جداگانه نیاز دارد.</p>
+            <p class="card-meta">نیازمند بررسی مسیر و مجوزهای عبور</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="block">
+        <header class="block-head">
+          <h2>منابع رسمی و بخشنامه‌ها</h2>
+          <p>پیش از هر پرداخت، آخرین بخشنامه را از همین سایت‌ها بخوانید؛ این سامانه راهنمای عمومی است.</p>
+        </header>
+        <div class="sources-list">
+          <a href="https://www.irica.gov.ir" target="_blank" rel="noopener"><strong>گمرک جمهوری اسلامی ایران</strong><span>بخشنامه، ارزش گمرکی، انبار</span></a>
+          <a href="https://www.ntsw.ir" target="_blank" rel="noopener"><strong>سامانه جامع تجارت</strong><span>ثبت سفارش و ثبت‌نام</span></a>
+          <a href="https://www.inso.gov.ir" target="_blank" rel="noopener"><strong>سازمان ملی استاندارد</strong><span>استاندارد و تأییدیه فنی</span></a>
+          <a href="https://www.police.ir" target="_blank" rel="noopener"><strong>فرماندهی انتظامی (راهور)</strong><span>شماره‌گذاری و پلاک</span></a>
+          <a href="https://www.rta.ae" target="_blank" rel="noopener"><strong>سازمان حمل‌ونقل دبی (RTA)</strong><span>فسخ ثبت و گواهی صادرات</span></a>
+          <a href="https://www.dubaicustoms.gov.ae" target="_blank" rel="noopener"><strong>گمرک دبی</strong><span>اظهارنامه صادراتی</span></a>
+          <a href="https://www.dpworld.com" target="_blank" rel="noopener"><strong>DP World / بندر جبل علی</strong><span>بندر خروج و رو-رو</span></a>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ==================== TRACK ==================== -->
+  <section class="view" id="view-track">
+    <div class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">پیگیری</span>
+        <h1>وضعیت پرونده خود را ببینید</h1>
+        <p>کد رهگیری را وارد کنید تا مرحله فعلی و تاریخچه پرونده نمایش داده شود.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <form class="track-form" id="trackForm" novalidate>
+        <div class="field">
+          <label for="trackCode">کد رهگیری</label>
+          <input class="input" id="trackCode" type="text" dir="ltr" placeholder="IP-1404-XXXX">
+        </div>
+        <button type="submit" class="btn btn-gold">جست‌وجو</button>
+      </form>
+      <p class="hint">کد رهگیری در پایان ثبت درخواست به شما نمایش داده می‌شود.</p>
+      <div id="trackResult"></div>
+    </div>
+  </section>
+
+  <!-- ==================== MARKETING ==================== -->
+  <section class="view" id="view-marketing">
+    <div class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">معرفی و بازاریابی</span>
+        <h1>پیج معرفی پلاک‌ایران را چطور راه بیندازیم؟</h1>
+        <p>متن آماده بیو، کپشن‌های پست، ایده استوری و تقویم محتوایی چهار هفته؛ با دکمه کپی برای هر متن.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="block">
+        <header class="block-head">
+          <h2>بیو و معرفی صفحه</h2>
+          <p>سه نسخه با لحن متفاوت؛ یکی را انتخاب و دکمه کپی را بزنید.</p>
+        </header>
+        <div class="copy-grid" id="bioList"></div>
+      </section>
+
+      <section class="block">
+        <header class="block-head">
+          <h2>کپشن‌های آماده پست</h2>
+          <p>هشت پست برای هشت موضوع اصلی؛ هر کدام با هشتگ و دعوت به اقدام.</p>
+        </header>
+        <div class="copy-grid copy-grid--2" id="captionList"></div>
+      </section>
+
+      <section class="block">
+        <header class="block-head">
+          <h2>ایده استوری و ریلز</h2>
+          <p>ویدیوهای کوتاه و پرسش‌های تعاملی که اعتماد می‌سازند.</p>
+        </header>
+        <ul class="idea-list" id="storyList"></ul>
+      </section>
+
+      <section class="block">
+        <header class="block-head">
+          <h2>هشتگ‌های پیشنهادی</h2>
+          <p>ترکیبی از هشتگ عمومی و تخصصی؛ روی هر گروه بزنید تا کپی شود.</p>
+        </header>
+        <div id="hashtagList" class="hashtag-list"></div>
+      </section>
+
+      <section class="block">
+        <header class="block-head">
+          <h2>تقویم محتوایی چهار هفته</h2>
+          <p>هفته‌ای سه پست؛ آموزش، اعتماد و دعوت به اقدام.</p>
+        </header>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>هفته</th><th>موضوع</th><th>قالب</th><th>دعوت به اقدام</th></tr>
+            </thead>
+            <tbody id="calendarBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="block">
+        <header class="block-head">
+          <h2>چک‌لیست راه‌اندازی صفحه</h2>
+          <p>از پروفایل تا اولین کمپین؛ به ترتیب انجام دهید.</p>
+        </header>
+        <ul class="launch-list" id="launchList"></ul>
+      </section>
+    </div>
+  </section>
+
+  <!-- ==================== MARKET ==================== -->
+  <section class="view" id="view-market">
+    <div class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">بازار و شبکه اعضای واردات</span>
+        <h1>هر صنف یک پروفایل؛ از صادرکننده و باربری تا فروشنده، خریدار و ترخیص‌کار</h1>
+        <p>
+          فروشنده خودرو، خریدار، نمایشگاه و صادرکننده امارات، خط کشتی‌رانی، باربری، ترخیص‌کار و کارگمرک
+          عضو می‌شوند، خدمات خود را معرفی می‌کنند و مستقیم به هم درخواست می‌دهند.
+        </p>
+        <div class="hero-cta">
+          <button type="button" class="btn btn-gold" data-goto-tab="register">ثبت‌نام عضو</button>
+          <button type="button" class="btn btn-ghost" data-goto-tab="directory">دیدن اعضا</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <p class="online-note" id="onlineNote" hidden></p>
+
+      <div class="tabs" id="marketTabs" aria-label="بخش‌های بازار">
+        <button type="button" class="tab is-active" data-tab="directory">اعضا</button>
+        <button type="button" class="tab" data-tab="listings">آگهی خودرو</button>
+        <button type="button" class="tab" data-tab="requests">درخواست‌ها</button>
+        <button type="button" class="tab" data-tab="register">ثبت‌نام</button>
+        <button type="button" class="tab" data-tab="account">حساب من</button>
+        <button type="button" class="tab" data-tab="inbox">پیام‌ها</button>
+      </div>
+
+      <div class="tab-panel is-active" data-panel="directory">
+        <div class="panel-head">
+          <h2>اعضای شبکه</h2>
+          <p>با نقش و شهر فیلتر کنید؛ هر عضو شماره تماس و خدمات خود را اعلام کرده و می‌توانید مستقیم درخواست بدهید.</p>
+        </div>
+        <div class="filter-row">
+          <input class="input" id="marketSearch" type="search" placeholder="جست‌وجو: نام، شرکت، شهر، خدمت…">
+          <button type="button" class="mini-btn" id="marketClearFilters">حذف فیلترها</button>
+        </div>
+        <div class="chips" id="roleChips"></div>
+        <div class="members-grid" id="membersGrid"></div>
+        <p class="empty-state" id="membersEmpty" hidden>با این فیلتر عضوی پیدا نشد. فیلتر را عوض کنید یا خودتان عضو شوید.</p>
+      </div>
+
+      <div class="tab-panel" data-panel="listings">
+        <div class="panel-head">
+          <h2>خودروهای عرضه‌شده توسط فروشندگان</h2>
+          <p>فروشنده آگهی می‌گذارد، خریدار درخواست می‌دهد و با یک دکمه پرونده شماره‌گذاری همان خودرو باز می‌شود.</p>
+        </div>
+        <div class="cards-grid cards-grid--3" id="listingsGrid"></div>
+        <p class="empty-state" id="listingsEmpty" hidden>هنوز آگهی خودرویی ثبت نشده است.</p>
+
+        <section class="block">
+          <header class="block-head">
+            <h2>عرضه خودرو در حساب من</h2>
+            <p>مشخصات را دقیق بنویسید؛ خریدار بر پایه همین اطلاعات تصمیم می‌گیرد.</p>
+          </header>
+          <form id="listingForm" novalidate>
+            <div class="grid grid--3">
+              <div class="field">
+                <label for="lBrand">برند <em>*</em></label>
+                <select class="input" id="lBrand">
+                  <option value="">انتخاب کنید…</option>
+                  <option>تویوتا</option><option>لکسوس</option><option>نیسان</option><option>هوندا</option>
+                  <option>هیوندای</option><option>کیا</option><option>مرسدس بنز</option><option>بی‌ام‌و</option>
+                  <option>آئودی</option><option>لندروور</option><option>پورشه</option><option>BYD</option>
+                  <option>چری</option><option>ام‌جی</option><option>سایر</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lModel">مدل <em>*</em></label>
+                <input class="input" id="lModel" type="text" placeholder="مثال: کرولا ۲۰۲۲">
+              </div>
+              <div class="field">
+                <label for="lYear">سال ساخت</label>
+                <input class="input" id="lYear" type="text" inputmode="numeric" maxlength="4" placeholder="۲۰۲۲">
+              </div>
+              <div class="field">
+                <label for="lPrice">قیمت <em>*</em></label>
+                <div class="input-group">
+                  <input class="input" id="lPrice" type="text" inputmode="numeric" placeholder="مثال: ۷۸۰۰۰">
+                  <select class="input input--slim" id="lCurrency">
+                    <option>AED</option><option>USD</option><option>IRR</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="lMileage">کارکرد (کیلومتر)</label>
+                <input class="input" id="lMileage" type="text" inputmode="numeric" placeholder="مثال: ۴۲۰۰۰">
+              </div>
+              <div class="field">
+                <label for="lCity">شهر / محل خودرو</label>
+                <input class="input" id="lCity" type="text" placeholder="دبی، شارجه، ابوظبی…">
+              </div>
+              <div class="field">
+                <label for="lCountry">کشور</label>
+                <select class="input" id="lCountry">
+                  <option selected>امارات متحده عربی</option><option>عمان</option><option>قطر</option>
+                  <option>ترکیه</option><option>کره جنوبی</option><option>ژاپن</option><option>ایران</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lTarget">پلاک هدف خریدار</label>
+                <select class="input" id="lTarget">
+                  <option>ملی (دائم)</option><option>گذر موقت</option>
+                  <option>منطقه آزاد</option><option>ترانزیت</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lNote">توضیح آگهی</label>
+                <input class="input" id="lNote" type="text" placeholder="فول آپشن، بیمه، فاکتور رسمی…">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold">انتشار آگهی</button>
+            <p class="hint">آگهی در همین مرورگر ذخیره می‌شود؛ برای دیده‌شدن کامل، پروفایل عضو هم بسازید.</p>
+          </form>
+        </section>
+      </div>
+
+      <div class="tab-panel" data-panel="requests">
+        <div class="panel-head">
+          <h2>درخواست خرید و خدمات</h2>
+          <p>خریدار خودرو می‌خواهد، کسی نیاز به حمل دارد یا پرونده‌اش ترخیص‌کار می‌خواهد؛ درخواست می‌گذارد و اعضا پیشنهاد می‌دهند.</p>
+        </div>
+        <div id="requestsList"></div>
+        <p class="empty-state" id="requestsEmpty" hidden>هنوز درخواستی ثبت نشده است.</p>
+
+        <section class="block">
+          <header class="block-head">
+            <h2>ثبت درخواست جدید</h2>
+            <p>در چند خط بنویسید چه می‌خواهید؛ شماره تماس برای تماس اعضا نمایش داده می‌شود.</p>
+          </header>
+          <form id="requestForm" novalidate>
+            <div class="grid grid--2">
+              <div class="field">
+                <label for="rType">نوع درخواست <em>*</em></label>
+                <select class="input" id="rType">
+                  <option value="buy">خرید خودرو</option>
+                  <option value="freight">حمل و باربری</option>
+                  <option value="broker">ترخیص گمرکی</option>
+                  <option value="export">صادرات و نمایشگاه امارات</option>
+                  <option value="other">سایر</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rTitle">عنوان <em>*</em></label>
+                <input class="input" id="rTitle" type="text" placeholder="مثال: خرید کرولا ۲۰۲۲ از دبی">
+              </div>
+              <div class="field field--full">
+                <label for="rDetails">توضیح درخواست <em>*</em></label>
+                <textarea class="input" id="rDetails" rows="3" placeholder="مثال: بودجه ۸۰ هزار درهم، پلاک ملی، ترجیح حمل رو-رو از جبل علی"></textarea>
+              </div>
+              <div class="field">
+                <label for="rCity">شهر / بندر</label>
+                <input class="input" id="rCity" type="text" placeholder="مثال: بندرعباس">
+              </div>
+              <div class="field">
+                <label for="rPhone">شماره تماس <em>*</em></label>
+                <input class="input" id="rPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold">ثبت درخواست</button>
+          </form>
+        </section>
+      </div>
+
+      <div class="tab-panel" data-panel="register">
+        <div class="panel-head">
+          <h2>ثبت‌نام عضو</h2>
+          <p>نقش خود را انتخاب کنید؛ پس از ثبت، پروفایل شما در فهرست اعضا می‌آید و خریدار یا فروشنده مستقیم تماس می‌گیرد.</p>
+        </div>
+        <form id="registerForm" novalidate>
+          <div class="grid grid--2">
+            <div class="field">
+              <label for="mName">نام شخص یا شرکت <em>*</em></label>
+              <input class="input" id="mName" type="text" placeholder="مثال: نمایشگاه الفجیره / علی مرادی">
+            </div>
+            <div class="field">
+              <label for="mRole">نقش در واردات <em>*</em></label>
+              <select class="input" id="mRole">
+                <option value="">انتخاب کنید…</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mCompany">نام تجاری (اختیاری)</label>
+              <input class="input" id="mCompany" type="text" placeholder="مثال: خلیج فارس لجستیک">
+            </div>
+            <div class="field">
+              <label for="mCountry">کشور <em>*</em></label>
+              <select class="input" id="mCountry">
+                <option value="">انتخاب کنید…</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mCity">شهر / بندر <em>*</em></label>
+              <input class="input" id="mCity" type="text" placeholder="دبی، بندرعباس، جبل علی…">
+            </div>
+            <div class="field">
+              <label for="mPhone">شماره تماس <em>*</em></label>
+              <input class="input" id="mPhone" type="tel" dir="ltr" maxlength="16" placeholder="+971 50 123 4567 یا 09121234567">
+            </div>
+            <div class="field">
+              <label for="mPassword">رمز عبور (برای حساب آنلاین)</label>
+              <input class="input" id="mPassword" type="password" dir="ltr" autocomplete="new-password" placeholder="حداقل ۶ کاراکتر">
+            </div>
+            <div class="field">
+              <label for="mEmail">ایمیل</label>
+              <input class="input" id="mEmail" type="email" dir="ltr" placeholder="name@example.com">
+            </div>
+            <div class="field">
+              <label for="mLicense">شماره مجوز / پروانه</label>
+              <input class="input" id="mLicense" type="text" placeholder="مجوز گمرک، پروانه نمایشگاه، شماره RTA…">
+            </div>
+            <div class="field">
+              <label for="mYears">سابقه کار (سال)</label>
+              <input class="input" id="mYears" type="text" inputmode="numeric" maxlength="2" placeholder="مثال: ۸">
+            </div>
+            <div class="field field--full">
+              <label for="mServices">خدماتی که ارائه می‌دهید</label>
+              <textarea class="input" id="mServices" rows="2" placeholder="مثال: فسخ ثبت و گواهی صادرات در دبی؛ حمل رو-رو تا بندرعباس"></textarea>
+            </div>
+          </div>
+          <label class="check check--wide">
+            <input type="checkbox" id="mConsent">
+            <span>تأیید می‌کنم شماره تماس و اطلاعات پروفایلم در فهرست اعضا نمایش داده شود و صحّت آن را می‌پذیرم.</span>
+          </label>
+          <button type="submit" class="btn btn-gold" id="registerBtn">ثبت‌نام و انتشار پروفایل</button>
+          <p class="hint">اگر سایت روی سرور اجرا شود، حساب با شماره موبایل و رمز ساخته می‌شود و پیام‌ها بین دو دستگاه واقعی‌اند؛ در حالت محلی همه‌چیز فقط در همین مرورگر می‌ماند.</p>
+        </form>
+      </div>
+
+      <div class="tab-panel" data-panel="account">
+        <div id="accountBox"></div>
+      </div>
+
+      <div class="tab-panel" data-panel="inbox">
+        <div class="panel-head">
+          <h2>پیام‌ها</h2>
+          <p>پیام مستقیم به فروشنده، باربری، ترخیص‌کار یا خریدار؛ گفت‌وگوها در همین مرورگر ذخیره می‌شود.</p>
+        </div>
+        <div class="inbox">
+          <aside class="thread-list" id="threadList"></aside>
+          <div class="chat" id="threadView"></div>
+        </div>
+      </div>
+
+      <section class="block">
+        <div class="notice">
+          <h3>پیش از هر تماس، این را بخوانید</h3>
+          <p>
+            این بخش جای معرفی صنف‌ها و ارتباط مستقیم است؛ پلاک‌ایران هویت، مجوز یا عملکرد هیچ عضوی را تضمین نمی‌کند.
+            پیش از هر پرداخت، مجوز گمرکی یا پروانه نمایشگاه و سابقه طرف مقابل را بخواهید و قرارداد کتبی ببندید.
+          </p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section class="view" id="view-about">
+    <div class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">درباره ما</span>
+        <h1>پلاک‌ایران چیست؟</h1>
+        <p>یک سامانه برای جمع‌آوری منظم اطلاعات خودرو وارداتی و پیگیری پرونده شماره‌گذاری.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="grid grid--2">
+        <section class="block">
+          <h2>کاری که انجام می‌دهیم</h2>
+          <p>
+            پلاک‌ایران اطلاعات پراکنده پرونده خودرو وارداتی — مشخصات مالک، شناسنامه خودرو، مسیر حمل،
+            اسناد گمرکی و نوع پلاک درخواستی — را در یک پرونده واحد جمع می‌کند و آن را به کد رهگیری
+            می‌بندد تا هر لحظه بدانید پرونده در کدام مرحله است.
+          </p>
+          <p>
+            خروجی پرونده برای ارائه به گمرک و مرکز شماره‌گذاری قابل استفاده است و می‌تواند مبنای
+            استعلام هزینه و زمان باشد.
+          </p>
+          <ul class="bullet-list">
+            <li>ثبت یک‌جای اطلاعات و کاهش رفت‌وبرگشت مدارک</li>
+            <li>کنترل اولیه فرمت‌ها: کد ملی، شماره شاسی، سال ساخت، شماره تماس</li>
+            <li>فهرست دقیق مدارک لازم برای هر طرف مسیر</li>
+            <li>هشت وضعیت شفاف از ثبت تا تحویل پلاک</li>
+          </ul>
+        </section>
+
+        <section class="block">
+          <h2>تماس</h2>
+          <form id="contactForm" novalidate>
+            <div class="field">
+              <label for="contactName">نام <em>*</em></label>
+              <input class="input" id="contactName" type="text">
+            </div>
+            <div class="field">
+              <label for="contactPhone">موبایل <em>*</em></label>
+              <input class="input" id="contactPhone" type="tel" inputmode="numeric" maxlength="11">
+            </div>
+            <div class="field">
+              <label for="contactMessage">پیام <em>*</em></label>
+              <textarea class="input" id="contactMessage" rows="4" placeholder="درباره خودرو و مسیر وارداتتان بنویسید"></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold">ارسال پیام</button>
+          </form>
+          <p class="hint">در این نسخه نمایشی پیام‌ها فقط در همین مرورگر ذخیره می‌شوند.</p>
+        </section>
+      </div>
+
+      <section class="block">
+        <div class="notice">
+          <h3>سلب مسئولیت</h3>
+          <p>
+            این سامانه یک ابزار راهنمایی و ثبت اطلاعات است و جایگزین نظر رسمی گمرک جمهوری اسلامی ایران،
+            سازمان منطقه آزاد و مرکز شماره‌گذاری راهور ناجا نیست. مقررات، نرخ حقوق ورودی، شرایط سن خودرو و
+            انواع پلاک قابل صدور، با بخشنامه‌های جدید تغییر می‌کند؛ پیش از هر اقدام مالی، آخرین وضعیت را
+            استعلام کنید.
+          </p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ==================== ADMIN ==================== -->
+  <section class="view" id="view-admin">
+    <div class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">پنل کارشناسان</span>
+        <h1>مدیریت درخواست‌ها</h1>
+        <p>درخواست‌های ثبت‌شده در همین مرورگر؛ برای تیم داخلی و نمونه نمایشی.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="admin-bar">
+        <button type="button" class="btn btn-ghost btn-sm" id="adminExport">دریافت CSV</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="adminClear">پاک کردن همه</button>
+        <span class="admin-count" id="adminCount"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="table table--admin">
+          <thead>
+            <tr>
+              <th>کد</th>
+              <th>مشتری</th>
+              <th>خودرو</th>
+              <th>پلاک</th>
+              <th>مرحله</th>
+              <th>تاریخ</th>
+              <th>عملیات</th>
+            </tr>
+          </thead>
+          <tbody id="adminTable"></tbody>
+        </table>
+      </div>
+      <p class="empty-state" id="adminEmpty" hidden>هنوز درخواستی ثبت نشده است.</p>
+
+      <section class="block">
+        <header class="block-head">
+          <h2>اعضای بازار</h2>
+          <p>مجوز اعلام‌شده اعضا را بررسی کنید؛ «تأیید» در این نسخه نمایشی فقط یک بررسی محلی است.</p>
+        </header>
+        <div class="filter-row">
+          <input class="input" id="adminCode" type="password" dir="ltr" placeholder="کد کارشناس (متغیر ADMIN_CODE سرور)">
+          <button type="button" class="mini-btn" id="adminCodeSave">ذخیره کد</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table table--admin">
+            <thead>
+              <tr>
+                <th>نام</th>
+                <th>نقش</th>
+                <th>شهر</th>
+                <th>مجوز اعلام‌شده</th>
+                <th>وضعیت مجوز</th>
+                <th>اعتبار پروفایل</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="adminMembers"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="adminMembersEmpty" hidden>هنوز عضوی ثبت نشده است.</p>
+      </section>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <strong>پلاک‌ایران</strong>
+      <p>سامانه ثبت و پیگیری شماره‌گذاری خودروهای وارداتی — پلاک ملی، گذر موقت، منطقه آزاد و ترانزیت.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#/order">ثبت درخواست</a>
+      <a href="#/plates">انواع پلاک</a>
+      <a href="#/market">بازار اعضا</a>
+      <a href="#/route">مسیر واردات</a>
+      <a href="#/track">پیگیری</a>
+      <a href="#/marketing">بازاریابی</a>
+      <a href="#/about">درباره و تماس</a>
+      <a href="#/admin">پنل کارشناسان</a>
+    </div>
+    <div class="footer-note">
+      <p>راهنمای عمومی؛ مرجع نهایی گمرک ایران و راهور ناجا است.</p>
+      <p>© <span id="yearNow">۱۴۰۴</span> پلاک‌ایران</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap" style="padding:1rem">
+    برای استفاده از این سامانه، جاوااسکریپت مرورگر را فعال کنید.
+  </div>
+</noscript>
+
+<script src="app.js" defer></script>
+</body>
+</html>
