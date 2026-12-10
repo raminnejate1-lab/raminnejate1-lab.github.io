@@ -1,7 +1,7 @@
 'use strict';
 
 /* ============================================================
-   پلاک‌ایران — سرور کوچک بدون وابستگی
+   کارپلاک — سرور کوچک بدون وابستگی
    سرو فایل‌های سایت + API حساب و پیام واقعی بین اعضا
    ============================================================ */
 
@@ -687,7 +687,7 @@ const server = http.createServer((req, res) => {
 
 loadDb().then(() => {
   server.listen(PORT, HOST, () => {
-    console.log('PlakIran server listening on http://' + HOST + ':' + PORT);
+    console.log('KarPlak server listening on http://' + HOST + ':' + PORT);
   });
 }).catch((err) => {
   console.error('startup failed: ' + err.message);

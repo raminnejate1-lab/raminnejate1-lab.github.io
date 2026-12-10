@@ -846,3 +846,72 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .online-note--local{
   color:#6b5218;background:var(--gold-soft);border-color:#ecd6aa;
 }
+
+
+
+/* ============ استعلام قیمت خودرو ============ */
+.quote-search{display:grid;grid-template-columns:1fr 200px;gap:.8rem;margin-bottom:1rem}
+.cars-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.car-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:.5rem;
+}
+.car-card.is-active{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,163,60,.14)}
+.car-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.car-head h3{margin:0;font-size:1rem}
+.car-line{margin:0;font-size:.84rem;color:var(--muted)}
+.car-meta{display:grid;gap:.3rem;margin:0}
+.car-meta div{
+  display:flex;justify-content:space-between;gap:.6rem;font-size:.79rem;
+  border-bottom:1px dashed #eef2f9;padding-bottom:.2rem;
+}
+.car-meta dt{color:var(--muted);margin:0}
+.car-meta dd{margin:0;font-weight:600;color:var(--ink-2);text-align:end}
+.car-card .btn{margin-top:auto}
+
+.quote-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.2rem;align-items:start;margin-bottom:1rem}
+.quote-car,.quote-settings{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem;box-shadow:var(--shadow-sm);
+}
+.quote-car{background:linear-gradient(150deg,#0f1d30,#1d3350);color:#fff}
+.quote-car h3{color:#fff}
+.quote-car .tag{background:rgba(255,255,255,.14);color:#fff}
+.quote-car .car-line{color:rgba(255,255,255,.74)}
+.spec-list{display:grid;gap:.3rem;margin:.6rem 0 0}
+.spec-list div{
+  display:flex;justify-content:space-between;gap:.6rem;font-size:.79rem;
+  border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:.25rem;
+}
+.spec-list dt{color:rgba(255,255,255,.6);margin:0}
+.spec-list dd{margin:0;font-weight:600}
+.quote-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.quote-settings .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+
+.quote-sum{
+  background:var(--gold-soft);border:1px dashed #e6cd97;border-radius:14px;
+  padding:.9rem 1rem;margin-bottom:.9rem;text-align:center;
+}
+.quote-sum span{display:block;font-size:.78rem;color:#6b5218}
+.quote-sum strong{display:block;font-size:1.4rem;color:var(--ink);margin:.15rem 0 .1rem;line-height:1.5}
+.quote-sum small{font-size:.78rem;color:var(--muted)}
+
+.origins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.origin-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:.5rem;
+}
+.origin-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.origin-head h3{margin:0;font-size:.95rem}
+.origin-card p{margin:0;font-size:.83rem;color:var(--muted)}
+.origin-meta{display:grid;gap:.35rem;margin:0}
+.origin-meta div{
+  display:flex;flex-direction:column;gap:.1rem;font-size:.78rem;
+  border-top:1px dashed var(--line);padding-top:.3rem;
+}
+.origin-meta dt{color:var(--muted);font-size:.72rem;margin:0}
+.origin-meta dd{margin:0;color:var(--ink-2);font-weight:600}
+
+@media (max-width:900px){
+  .quote-search,.cars-grid,.quote-layout,.origins-grid{grid-template-columns:1fr}
+}

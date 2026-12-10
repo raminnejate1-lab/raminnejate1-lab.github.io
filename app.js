@@ -1,5 +1,5 @@
 /* ============================================================
-   پلاک‌ایران — منطق سامانه ثبت و پیگیری شماره‌گذاری خودروهای وارداتی
+   کارپلاک — منطق سامانه ثبت و پیگیری شماره‌گذاری خودروهای وارداتی
    ============================================================ */
 'use strict';
 
@@ -180,6 +180,14 @@ const FAQ = [
     a: 'بله، اگر خودرو به‌طور قطعی ترخیص شود و حقوق ورودی کامل پرداخت شده باشد و شرایط سنی آخرین بخشنامه را داشته باشد. در غیر این صورت گذر موقت یا پلاک منطقه آزاد بررسی می‌شود.'
   },
   {
+    q: 'از کدام کشورها می‌توان خودرو وارد کرد و از کدام مرز وارد می‌شود؟',
+    a: 'امارات، عمان، قطر و چین و هند معمولاً از بندرعباس، شهید رجایی، بندرلنگه، بندر امام خمینی و چابهار وارد می‌شوند. ترکیه از بازرگان، رازی و سرو؛ آذربایجان از آستارا، بیله‌سوار و جلفا؛ ارمنستان از نوردوز؛ عراق از شلمچه، چذابه، مهران، پرویزخان، خسروی، باشماق و تمرچین؛ ترکمنستان از سرخس، لطف‌آباد و اینچه‌برون؛ افغانستان از ماهیرود، دوغارون و میلک؛ پاکستان از میرجاوه. گرجستان مرز مشترک ندارد و با ترانزیت ارمنستان، ترکیه یا آذربایجان می‌آید.'
+  },
+  {
+    q: 'قیمت تقریبی خودروی وارداتی چطور حساب می‌شود؟',
+    a: 'در صفحه «استعلام قیمت»، مدل را جست‌وجو می‌کنید و سایت قیمت پایه (FOB)، حمل و بیمه، حقوق ورودی بر پایه حجم موتور، مالیات بر ارزش افزوده، ترخیص و شماره‌گذاری را جمع می‌زند و یک عدد تقریبی به تومان نشان می‌دهد. این عدد راهنمای تصمیم است؛ ارزش گمرکی و درصد نهایی را گمرک تعیین می‌کند.'
+  },
+  {
     q: 'چه تفاوتی بین گذر موقت و پلاک ملی است؟',
     a: 'پلاک ملی دائمی است و خودرو در ایران می‌ماند. گذر موقت زمان‌دار است، تعهد خروج دارد و نیازمند ضمانت یا تضمین معتبر است.'
   },
@@ -222,27 +230,27 @@ const STAGES = [
 
 const ROUTE = [
   {
-    title: 'بازرسی و فسخ ثبت در امارات',
+    title: 'بازرسی و فسخ ثبت در کشور مبدأ',
     days: '۲ تا ۵ روز',
-    desc: 'خودرو در دبی یا شارجه بازرسی و از سیستم ثبت محلی خارج می‌شود.',
+    desc: 'خودرو در نمایشگاه یا بندر مبدأ بازرسی و از سیستم ثبت محلی خارج می‌شود.',
     tasks: ['بازرسی فنی و کنترل شاسی', 'فسخ ثبت (Deregistration)', 'دریافت گواهی صادرات']
   },
   {
     title: 'اظهارنامه صادراتی و مدارک مبدأ',
     days: '۱ تا ۳ روز',
-    desc: 'اظهارنامه صادراتی در گمرک امارات ثبت و گواهی مبدأ از اتاق بازرگانی گرفته می‌شود.',
-    tasks: ['اظهارنامه صادراتی جبل علی', 'گواهی مبدأ (Certificate of Origin)', 'فاکتور و پروفرما با مهر فروشنده']
+    desc: 'اظهارنامه صادراتی در گمرک مبدأ ثبت و گواهی مبدأ از اتاق بازرگانی گرفته می‌شود.',
+    tasks: ['اظهارنامه صادراتی گمرک مبدأ', 'گواهی مبدأ (Certificate of Origin)', 'فاکتور و پروفرما با مهر فروشنده']
   },
   {
-    title: 'بارگیری و حمل دریایی',
-    days: '۷ تا ۲۰ روز',
-    desc: 'خودرو با کشتی رو-رو یا کانتینر ۴۰ فوت از بندر خروج به بندر ورودی ایران منتقل می‌شود.',
+    title: 'بارگیری و حمل به ایران',
+    days: '۲ تا ۳۵ روز',
+    desc: 'خودرو با کشتی رو-رو، کانتینر یا حمل زمینی از بندر یا مرز خروج به مرز ورودی ایران منتقل می‌شود.',
     tasks: ['رزرو کشتی رو-رو یا کانتینر', 'بیمه محموله', 'دریافت بارنامه (B/L)']
   },
   {
-    title: 'ورود به بندر ایران و تخلیه',
+    title: 'ورود به مرز ایران و تخلیه',
     days: '۲ تا ۵ روز',
-    desc: 'تخلیه در بندرعباس، بندرلنگه یا بوشهر و انتقال به محوطه گمرکی.',
+    desc: 'تخلیه در بندرعباس، بندرلنگه، بوشهر یا مرز زمینی ورودی و انتقال به محوطه گمرکی.',
     tasks: ['تخلیه و کنترل سالم بودن خودرو', 'تشکیل پرونده در گمرک ورودی', 'اخذ قبض انبار']
   },
   {
@@ -271,6 +279,407 @@ const ROUTE = [
   }
 ];
 
+/* ==================== کشورهای مبدأ و مرزهای ورود ایران ==================== */
+const METHODS = {
+  roro: 'کشتی رو-رو (RoRo)',
+  container: 'کانتینر ۴۰ فوت',
+  land: 'حمل زمینی (ترانزیت)'
+};
+
+const ORIGINS = [
+  {
+    key: 'uae',
+    name: 'امارات متحده عربی',
+    cities: ['دبی', 'ابوظبی', 'شارجه', 'عجمان', 'رأس‌الخیمه', 'فجیره', 'ام‌القیوین'],
+    exits: ['جبل علی (دبی)', 'بندر رشید (دبی)', 'خورفکان (شارجه)', 'بندر خلیفه (ابوظبی)'],
+    methods: ['roro', 'container'],
+    entry: ['بندرعباس (شهید رجایی)', 'بندرلنگه', 'بوشهر', 'بندر امام خمینی'],
+    customs: ['گمرک بندرعباس', 'گمرک شهید رجایی', 'گمرک بندرلنگه', 'گمرک بوشهر', 'گمرک بندر امام خمینی'],
+    days: '۷ تا ۲۰ روز',
+    note: 'مسیر دریایی از خلیج فارس؛ رو-رو یا کانتینر به بندرعباس و بندرلنگه.'
+  },
+  {
+    key: 'oman',
+    name: 'عمان',
+    cities: ['مسقط', 'صحار', 'صلاله'],
+    exits: ['بندر صحار', 'بندر مسقط', 'بندر صلاله'],
+    methods: ['roro', 'container'],
+    entry: ['بندرعباس (شهید رجایی)', 'بندرلنگه'],
+    customs: ['گمرک بندرعباس', 'گمرک شهید رجایی', 'گمرک بندرلنگه'],
+    days: '۵ تا ۱۵ روز',
+    note: 'از بندر صحار و مسقط به بندرعباس؛ مسیر کوتاه دریایی.'
+  },
+  {
+    key: 'qatar',
+    name: 'قطر',
+    cities: ['دوحه', 'مسعید', 'الوکره'],
+    exits: ['بندر حمد (دوحه)', 'بندر مسعید'],
+    methods: ['roro', 'container'],
+    entry: ['بندرعباس (شهید رجایی)', 'بندرلنگه'],
+    customs: ['گمرک بندرعباس', 'گمرک بندرلنگه'],
+    days: '۶ تا ۱۶ روز',
+    note: 'از بندر حمد به بندرعباس یا لنگه؛ معمولاً با ترانزیت در امارات.'
+  },
+  {
+    key: 'turkey',
+    name: 'ترکیه',
+    cities: ['استانبول', 'مرسین', 'ترابوزان', 'آنکارا'],
+    exits: ['بندر مرسین', 'بندر ترابوزان (Trabzon)', 'گمرک استانبول'],
+    methods: ['land', 'container'],
+    entry: ['بازرگان (ماکو)', 'رازی (خوی)', 'سرو (ارومیه)'],
+    customs: ['گمرک بازرگان', 'گمرک رازی', 'گمرک سرو'],
+    days: '۳ تا ۱۰ روز',
+    note: 'مرز زمینی مشترک؛ بازرگان پرترددترین گذرگاه ترکیه–ایران است.'
+  },
+  {
+    key: 'azerbaijan',
+    name: 'آذربایجان',
+    cities: ['باکو', 'گنجه', 'آستارا (آذربایجان)', 'جلفا (آذربایجان)'],
+    exits: ['بندر باکو (خزر)', 'گمرک آستارا (آذربایجان)', 'گمرک جلفا (آذربایجان)'],
+    methods: ['land', 'container'],
+    entry: ['آستارا (گیلان)', 'بیله‌سوار (اردبیل)', 'جلفا (آذربایجان شرقی)'],
+    customs: ['گمرک آستارا', 'گمرک بیله‌سوار', 'گمرک جلفا'],
+    days: '۱ تا ۵ روز',
+    note: 'نزدیک‌ترین مرز زمینی به ایران؛ آستارا و بیله‌سوار و جلفا.'
+  },
+  {
+    key: 'armenia',
+    name: 'ارمنستان',
+    cities: ['ایروان', 'گومری', 'کاپان'],
+    exits: ['گمرک ایروان', 'مرز گوگارک (Gogark)'],
+    methods: ['land', 'container'],
+    entry: ['نوردوز (ماکو / مغری)'],
+    customs: ['گمرک نوردوز'],
+    days: '۲ تا ۶ روز',
+    note: 'تنها مرز مشترک ایران و ارمنستان، نوردوز در استان آذربایجان شرقی است.'
+  },
+  {
+    key: 'georgia',
+    name: 'گرجستان',
+    cities: ['تفلیس', 'باتومی', 'پوتی', 'روستاوی'],
+    exits: ['بندر پوتی (Poti)', 'بندر باتومی (Batumi)', 'گمرک تفلیس'],
+    methods: ['container', 'land'],
+    entry: ['نوردوز (ارمنستان)', 'بازرگان (ترکیه)', 'آستارا (آذربایجان)'],
+    customs: ['گمرک نوردوز', 'گمرک بازرگان', 'گمرک آستارا'],
+    days: '۱۰ تا ۲۵ روز',
+    note: 'گرجستان مرز مشترک با ایران ندارد؛ بار از پوتی یا باتومی با ترانزیت ارمنستان، ترکیه یا آذربایجان می‌آید.'
+  },
+  {
+    key: 'iraq',
+    name: 'عراق',
+    cities: ['بغداد', 'بصره', 'اربیل', 'سلیمانیه', 'کربلا'],
+    exits: ['گمرک بصره', 'گمرک اربیل', 'مرز منذریه (بصره)'],
+    methods: ['land', 'container'],
+    entry: ['شلمچه (خوزستان)', 'چذابه (خوزستان)', 'مهران (ایلام)', 'پرویزخان (کرمانشاه)', 'خسروی (کرمانشاه)', 'باشماق (کردستان)', 'تمرچین (پیرانشهر)'],
+    customs: ['گمرک شلمچه', 'گمرک چذابه', 'گمرک مهران', 'گمرک پرویزخان', 'گمرک خسروی', 'گمرک باشماق', 'گمرک تمرچین'],
+    days: '۲ تا ۸ روز',
+    note: 'هفت مرز فعال؛ شلمچه و پرویزخان پرترددترین گذرگاه‌های زمینی عراق هستند.'
+  },
+  {
+    key: 'china',
+    name: 'چین',
+    cities: ['شانگهای', 'شنژن', 'گوانگژو', 'نینبو', 'شیامن'],
+    exits: ['بندر شانگهای', 'بندر شنژن', 'بندر نینبو', 'بندر شیامن'],
+    methods: ['container'],
+    entry: ['بندرعباس (شهید رجایی)', 'بندر امام خمینی', 'چابهار'],
+    customs: ['گمرک بندرعباس', 'گمرک شهید رجایی', 'گمرک بندر امام خمینی', 'گمرک چابهار'],
+    days: '۲۵ تا ۴۵ روز',
+    note: 'کانتینری از بنادر چین به بندرعباس؛ ترانزیت زمینی از پاکستان (میرجاوه) یا ترکمنستان گران‌تر است.'
+  },
+  {
+    key: 'turkmenistan',
+    name: 'ترکمنستان',
+    cities: ['عشق‌آباد', 'ماری', 'ترکمن‌باشی'],
+    exits: ['بندر ترکمن‌باشی (خزر)', 'گمرک عشق‌آباد'],
+    methods: ['land', 'container'],
+    entry: ['سرخس (خراسان رضوی)', 'لطف‌آباد (خراسان رضوی)', 'اینچه‌برون (گلستان)'],
+    customs: ['گمرک سرخس', 'گمرک لطف‌آباد', 'گمرک اینچه‌برون'],
+    days: '۵ تا ۱۵ روز',
+    note: 'مرز زمینی شمال شرق؛ سرخس و لطف‌آباد و اینچه‌برون.'
+  },
+  {
+    key: 'afghanistan',
+    name: 'افغانستان',
+    cities: ['هرات', 'کابل', 'مزار شریف'],
+    exits: ['گمرک هرات', 'گمرک اسلام‌قلعه'],
+    methods: ['land'],
+    entry: ['ماهیرود (خراسان جنوبی)', 'دوغارون (خراسان رضوی)', 'میلک (سیستان و بلوچستان)'],
+    customs: ['گمرک ماهیرود', 'گمرک دوغارون', 'گمرک میلک'],
+    days: '۳ تا ۱۰ روز',
+    note: 'سه مرز زمینی؛ دوغارون پرترددترین گذرگاه افغانستان است.'
+  },
+  {
+    key: 'pakistan',
+    name: 'پاکستان',
+    cities: ['کراچی', 'لاهور', 'کویته'],
+    exits: ['بندر کراچی', 'گمرک کویته'],
+    methods: ['land', 'container'],
+    entry: ['میرجاوه (سیستان و بلوچستان)'],
+    customs: ['گمرک میرجاوه'],
+    days: '۷ تا ۲۰ روز',
+    note: 'تنها مرز مشترک میرجاوه است؛ بار از کراچی تا میرجاوه معمولاً زمینی.'
+  },
+  {
+    key: 'india',
+    name: 'هند',
+    cities: ['بمبئی', 'چنای', 'دهلی'],
+    exits: ['بندر بمبئی (Nhava Sheva)', 'بندر چنای', 'بندر موندرا'],
+    methods: ['container'],
+    entry: ['چابهار (سیستان و بلوچستان)', 'بندرعباس (شهید رجایی)'],
+    customs: ['گمرک چابهار', 'گمرک بندرعباس'],
+    days: '۲۰ تا ۳۵ روز',
+    note: 'کانتینری به چابهار یا بندرعباس؛ چابهار برای بارهای شبه‌قاره نزدیک‌تر است.'
+  },
+  {
+    key: 'korea',
+    name: 'کره جنوبی',
+    cities: ['سئول', 'بوسان', 'اینچئون'],
+    exits: ['بندر بوسان', 'بندر اینچئون'],
+    methods: ['container', 'roro'],
+    entry: ['بندرعباس (شهید رجایی)', 'بندر امام خمینی'],
+    customs: ['گمرک بندرعباس', 'گمرک شهید رجایی', 'گمرک بندر امام خمینی'],
+    days: '۲۵ تا ۴۰ روز',
+    note: 'رو-رو و کانتینر از بوسان به بندرعباس؛ خودروهای کره و ژاپن از این مسیر می‌آیند.'
+  },
+  {
+    key: 'japan',
+    name: 'ژاپن',
+    cities: ['توکیو', 'یوکوهاما', 'ناگویا'],
+    exits: ['بندر یوکوهاما', 'بندر ناگویا'],
+    methods: ['container', 'roro'],
+    entry: ['بندرعباس (شهید رجایی)', 'بندر امام خمینی'],
+    customs: ['گمرک بندرعباس', 'گمرک شهید رجایی', 'گمرک بندر امام خمینی'],
+    days: '۳۰ تا ۴۵ روز',
+    note: 'طو‌لانی‌ترین مسیر دریایی؛ رو-رو از یوکوهاما و ناگویا.'
+  },
+  {
+    key: 'europe',
+    name: 'اروپا (آلمان، ایتالیا، فرانسه)',
+    cities: ['هامبورگ', 'برمرهاون', 'جنوا', 'آنتورپ'],
+    exits: ['بندر هامبورگ', 'بندر برمرهاون', 'بندر جنوا', 'بندر آنتورپ'],
+    methods: ['container'],
+    entry: ['بندرعباس (شهید رجایی)', 'بندر امام خمینی', 'بندر انزلی'],
+    customs: ['گمرک بندرعباس', 'گمرک بندر امام خمینی', 'گمرک انزلی'],
+    days: '۳۰ تا ۵۰ روز',
+    note: 'کانتینری از هامبورگ و جنوا؛ خودروهای برقی اروپایی اغلب تعرفه تشویقی دارند.'
+  },
+  {
+    key: 'russia',
+    name: 'روسیه',
+    cities: ['مسکو', 'آستاراخان', 'کازان'],
+    exits: ['بندر آستاراخان (خزر)', 'گمرک مسکو'],
+    methods: ['land', 'container'],
+    entry: ['بندر انزلی (خزر)', 'آستارا (گیلان)'],
+    customs: ['گمرک انزلی', 'گمرک آستارا'],
+    days: '۱۰ تا ۲۵ روز',
+    note: 'مسیر خزر با کشتی به انزلی یا زمینی از آستارا.'
+  },
+  {
+    key: 'other',
+    name: 'سایر کشورها',
+    cities: [],
+    exits: [],
+    methods: ['roro', 'container', 'land'],
+    entry: ['بندرعباس (شهید رجایی)', 'بندرلنگه', 'بندر امام خمینی', 'چابهار', 'بازرگان (ماکو)', 'آستارا (گیلان)', 'نوردوز'],
+    customs: ['گمرک بندرعباس', 'گمرک بندرلنگه', 'گمرک بندر امام خمینی', 'گمرک چابهار', 'گمرک بازرگان', 'گمرک آستارا', 'گمرک نوردوز'],
+    days: 'بسته به مسیر',
+    note: 'برای کشورهای دیگر، مسیر و مرز ورودی را کارشناس تعیین می‌کند.'
+  }
+];
+
+const originByKey = (key) => ORIGINS.find((o) => o.key === key) || null;
+
+function unionOf(field) {
+  const out = [];
+  ORIGINS.forEach((o) => (o[field] || []).forEach((v) => { if (out.indexOf(v) < 0) out.push(v); }));
+  return out;
+}
+
+/* کرایه تقریبی حمل و بیمه (دلار) برای هر مبدأ و روش */
+const FREIGHT = {
+  uae: { roro: 1400, container: 2200 },
+  oman: { roro: 1700, container: 2500 },
+  qatar: { roro: 1900, container: 2700 },
+  turkey: { land: 1600, container: 2600 },
+  azerbaijan: { land: 1100, container: 2500 },
+  armenia: { land: 1500, container: 2800 },
+  georgia: { land: 2400, container: 3400 },
+  iraq: { land: 1000, container: 2400 },
+  china: { container: 3200 },
+  turkmenistan: { land: 1300, container: 2600 },
+  afghanistan: { land: 1200 },
+  pakistan: { land: 1500, container: 2600 },
+  india: { container: 3000 },
+  korea: { roro: 3900, container: 3600 },
+  japan: { roro: 4200, container: 3800 },
+  europe: { container: 4200 },
+  russia: { land: 2400, container: 3400 },
+  other: { roro: 2800, container: 3200, land: 1800 }
+};
+
+/* ترخیص، پلاک و خدمات داخلی (دلار) */
+const SERVICE = { roro: 900, container: 1150, land: 700 };
+
+/* درصد حقوق ورودی بر پایه حجم موتور — تقریبی و قابل ویرایش */
+const DUTY_BRACKETS = [
+  { max: 1000, rate: 10, label: 'تا ۱۰۰۰ سی‌سی' },
+  { max: 1500, rate: 20, label: '۱۰۰۱ تا ۱۵۰۰ سی‌سی' },
+  { max: 2000, rate: 30, label: '۱۵۰۱ تا ۲۰۰۰ سی‌سی' },
+  { max: 2500, rate: 50, label: '۲۰۰۱ تا ۲۵۰۰ سی‌سی' },
+  { max: 999999, rate: 60, label: 'بالای ۲۵۰۰ سی‌سی' }
+];
+
+function dutyFor(cc, fuel) {
+  if (String(fuel || '').indexOf('برقی') >= 0) {
+    return { rate: 10, label: 'خودرو برقی — تعرفه تشویقی' };
+  }
+  const c = num(cc);
+  const b = DUTY_BRACKETS.find((x) => c <= x.max) || DUTY_BRACKETS[DUTY_BRACKETS.length - 1];
+  return { rate: b.rate, label: b.label };
+}
+
+/* ==================== کاتالوگ خودرو (قیمت پایه تقریبی) ==================== */
+const CARS = [
+  {
+    id: 'lc300', brand: 'تویوتا', model: 'لندکروزر ۳۰۰', year: '۲۰۲۷',
+    cc: 3500, fuel: 'بنزینی', body: 'شاسی‌بلند', seats: 7, power: '۴۰۹ اسب بخار',
+    torque: '۶۵۰ نیوتون‌متر', gearbox: 'اتوماتیک ۱۰ سرعته', drive: 'چهارچرخ محرک (4WD)',
+    economy: '۱۲٫۳ لیتر در ۱۰۰ کیلومتر', tank: '۱۱۰ لیتر', size: '۴۹۸۵ × ۱۹۸۰ × ۱۹۲۵ میلی‌متر',
+    weight: '۲۶۰۰ کیلوگرم', fob: 71000, origins: ['uae', 'oman', 'qatar', 'japan'],
+    note: 'نسل جدید لندکروزر با پیشرانه ۳٫۵ لیتر توین‌توربو V6 و گیربکس ۱۰ سرعته؛ نسخه رسمی کشورهای حاشیه خلیج فارس.'
+  },
+  {
+    id: 'prado', brand: 'تویوتا', model: 'لندکروزر پرادو ۲۵۰', year: '۲۰۲۶',
+    cc: 2400, fuel: 'هیبرید', body: 'شاسی‌بلند', seats: 7, power: '۳۳۰ اسب بخار',
+    torque: '۶۳۰ نیوتون‌متر', gearbox: 'اتوماتیک ۸ سرعته', drive: 'چهارچرخ محرک (4WD)',
+    economy: '۱۰٫۵ لیتر در ۱۰۰ کیلومتر', tank: '۸۰ لیتر', size: '۴۹۲۵ × ۱۹۸۰ × ۱۸۷۰ میلی‌متر',
+    weight: '۲۴۰۰ کیلوگرم', fob: 48000, origins: ['uae', 'oman', 'japan'],
+    note: 'نسل جدید پرادو با پیشرانه ۲٫۴ لیتر توربو هیبرید؛ شاسی نردبانی و قابلیت آفرود کامل.'
+  },
+  {
+    id: 'lx600', brand: 'لکسوس', model: 'LX ۶۰۰', year: '۲۰۲۷',
+    cc: 3500, fuel: 'بنزینی', body: 'شاسی‌بلند', seats: 5, power: '۴۱۵ اسب بخار',
+    torque: '۶۵۰ نیوتون‌متر', gearbox: 'اتوماتیک ۱۰ سرعته', drive: 'چهارچرخ محرک (4WD)',
+    economy: '۱۳٫۵ لیتر در ۱۰۰ کیلومتر', tank: '۱۱۰ لیتر', size: '۵۱۰۰ × ۱۹۹۰ × ۱۸۸۵ میلی‌متر',
+    weight: '۲۵۸۰ کیلوگرم', fob: 96000, origins: ['uae', 'oman', 'japan'],
+    note: 'نسخه لوکس لندکروزر با همان پیشرانه ۳٫۵ لیتری و تجهیزات کامل‌تر.'
+  },
+  {
+    id: 'hilux', brand: 'تویوتا', model: 'هایلوکس', year: '۲۰۲۶',
+    cc: 2700, fuel: 'دیزلی', body: 'وانت', seats: 5, power: '۲۰۴ اسب بخار',
+    torque: '۵۰۰ نیوتون‌متر', gearbox: 'اتوماتیک ۶ سرعته', drive: 'چهارچرخ محرک (4WD)',
+    economy: '۸٫۵ لیتر در ۱۰۰ کیلومتر', tank: '۸۰ لیتر', size: '۵۳۲۵ × ۱۸۵۵ × ۱۸۱۵ میلی‌متر',
+    weight: '۲۱۰۰ کیلوگرم', fob: 32000, origins: ['uae', 'oman', 'qatar'],
+    note: 'وانت کاری با پیشرانه ۲٫۸ لیتر دیزل توربو؛ در بازار خلیج فارس ۲٫۷ لیتری هم عرضه می‌شود.'
+  },
+  {
+    id: 'camry', brand: 'تویوتا', model: 'کمری هیبرید', year: '۲۰۲۶',
+    cc: 2500, fuel: 'هیبرید', body: 'سدان', seats: 5, power: '۲۳۰ اسب بخار',
+    torque: '۲۲۱ نیوتون‌متر', gearbox: 'CVT', drive: 'دیفرانسیل جلو',
+    economy: '۴٫۹ لیتر در ۱۰۰ کیلومتر', tank: '۵۰ لیتر', size: '۴۸۸۵ × ۱۸۴۰ × ۱۴۴۵ میلی‌متر',
+    weight: '۱۶۰۰ کیلوگرم', fob: 27000, origins: ['uae', 'oman', 'japan', 'korea'],
+    note: 'نسخه هیبرید کمری؛ کم‌مصرف‌ترین سدان تویوتا در بازار وارداتی.'
+  },
+  {
+    id: 'santafe', brand: 'هیوندای', model: 'سانتافه', year: '۲۰۲۶',
+    cc: 2500, fuel: 'بنزینی', body: 'شاسی‌بلند', seats: 7, power: '۲۸۱ اسب بخار',
+    torque: '۴۲۲ نیوتون‌متر', gearbox: 'اتوماتیک ۸ سرعته', drive: 'چهارچرخ محرک (AWD)',
+    economy: '۱۰٫۲ لیتر در ۱۰۰ کیلومتر', tank: '۶۷ لیتر', size: '۴۸۳۰ × ۱۹۰۰ × ۱۷۲۰ میلی‌متر',
+    weight: '۱۹۰۰ کیلوگرم', fob: 30000, origins: ['korea', 'uae'],
+    note: 'نسل جدید سانتافه با طراحی باکس‌مانند و پیشرانه ۲٫۵ لیتر توربو.'
+  },
+  {
+    id: 'tucson', brand: 'هیوندای', model: 'توسان', year: '۲۰۲۶',
+    cc: 2000, fuel: 'بنزینی', body: 'شاسی‌بلند', seats: 5, power: '۲۳۰ اسب بخار',
+    torque: '۳۵۳ نیوتون‌متر', gearbox: 'اتوماتیک ۸ سرعته', drive: 'چهارچرخ محرک (AWD)',
+    economy: '۸٫۹ لیتر در ۱۰۰ کیلومتر', tank: '۵۴ لیتر', size: '۴۶۰۰ × ۱۸۶۵ × ۱۶۶۵ میلی‌متر',
+    weight: '۱۷۰۰ کیلوگرم', fob: 22000, origins: ['korea', 'uae'],
+    note: 'پرفروش‌ترین کراس‌اوور کره‌ای در بازار واردات؛ نسخه ۲٫۰ لیتر توربو.'
+  },
+  {
+    id: 'sportage', brand: 'کیا', model: 'اسپورتیج', year: '۲۰۲۶',
+    cc: 2000, fuel: 'بنزینی', body: 'شاسی‌بلند', seats: 5, power: '۲۳۶ اسب بخار',
+    torque: '۳۵۳ نیوتون‌متر', gearbox: 'اتوماتیک ۸ سرعته', drive: 'چهارچرخ محرک (AWD)',
+    economy: '۸٫۷ لیتر در ۱۰۰ کیلومتر', tank: '۵۴ لیتر', size: '۴۶۶۰ × ۱۸۶۵ × ۱۶۶۵ میلی‌متر',
+    weight: '۱۷۰۰ کیلوگرم', fob: 21000, origins: ['korea', 'uae'],
+    note: 'هم‌پلتفرم توسان با تنظیم متفاوت؛ نسخه ۲٫۰ لیتر توربو.'
+  },
+  {
+    id: 'sorento', brand: 'کیا', model: 'سورنتو', year: '۲۰۲۶',
+    cc: 2500, fuel: 'بنزینی', body: 'شاسی‌بلند', seats: 7, power: '۲۸۱ اسب بخار',
+    torque: '۴۲۱ نیوتون‌متر', gearbox: 'اتوماتیک ۸ سرعته', drive: 'چهارچرخ محرک (AWD)',
+    economy: '۹٫۸ لیتر در ۱۰۰ کیلومتر', tank: '۶۷ لیتر', size: '۴۸۱۰ × ۱۹۰۰ × ۱۷۰۰ میلی‌متر',
+    weight: '۱۸۵۰ کیلوگرم', fob: 26000, origins: ['korea', 'uae'],
+    note: 'شاسی‌بلند هفت‌نفره کیا با پیشرانه ۲٫۵ لیتر توربو.'
+  },
+  {
+    id: 'tiggo8', brand: 'چری', model: 'تیگو ۸ پرو', year: '۲۰۲۶',
+    cc: 1600, fuel: 'بنزینی', body: 'شاسی‌بلند', seats: 7, power: '۱۹۷ اسب بخار',
+    torque: '۲۹۰ نیوتون‌متر', gearbox: 'دوکلاچه ۷ سرعته', drive: 'دیفرانسیل جلو',
+    economy: '۷٫۴ لیتر در ۱۰۰ کیلومتر', tank: '۵۱ لیتر', size: '۴۷۲۲ × ۱۸۶۰ × ۱۷۰۵ میلی‌متر',
+    weight: '۱۶۵۰ کیلوگرم', fob: 17000, origins: ['china'],
+    note: 'پرفروش‌ترین چینی هفت‌نفره در ایران؛ پیشرانه ۱٫۶ لیتر توربو.'
+  },
+  {
+    id: 'coolray', brand: 'جیلی', model: 'کولری', year: '۲۰۲۶',
+    cc: 1500, fuel: 'بنزینی', body: 'شاسی‌بلند', seats: 5, power: '۱۷۷ اسب بخار',
+    torque: '۲۵۵ نیوتون‌متر', gearbox: 'دوکلاچه ۷ سرعته', drive: 'دیفرانسیل جلو',
+    economy: '۶٫۴ لیتر در ۱۰۰ کیلومتر', tank: '۴۵ لیتر', size: '۴۳۳۰ × ۱۸۰۰ × ۱۶۰۹ میلی‌متر',
+    weight: '۱۳۵۰ کیلوگرم', fob: 14000, origins: ['china'],
+    note: 'کراس‌اوور جمع‌وجمع چینی با پیشرانه ۱٫۵ لیتر توربو سه‌سیلندر.'
+  },
+  {
+    id: 'songplus', brand: 'بی‌وای‌دی', model: 'سونگ پلاس DM-i', year: '۲۰۲۶',
+    cc: 1500, fuel: 'هیبرید برقی (PHEV)', body: 'شاسی‌بلند', seats: 5, power: '۲۳۵ اسب بخار ترکیبی',
+    torque: '۳۰۰ نیوتون‌متر', gearbox: 'E-CVT', drive: 'دیفرانسیل جلو',
+    economy: '۴٫۵ لیتر معادل در ۱۰۰ کیلومتر', tank: '۶۰ لیتر', size: '۴۷۷۵ × ۱۸۹۰ × ۱۶۷۰ میلی‌متر',
+    weight: '۱۹۰۰ کیلوگرم', fob: 19000, origins: ['china'],
+    note: 'شاسی‌بلند پلاگین هیبرید با برد برقی حدود ۱۰۰ کیلومتر و مصرف بسیار کم.'
+  },
+  {
+    id: 'seal', brand: 'بی‌وای‌دی', model: 'سیل', year: '۲۰۲۶',
+    cc: 0, fuel: 'تمام‌برقی', body: 'سدان', seats: 5, power: '۳۱۳ اسب بخار',
+    torque: '۳۶۰ نیوتون‌متر', gearbox: 'تک‌سرعته', drive: 'دیفرانسیل عقب',
+    economy: 'برد حدود ۵۰۰ کیلومتر', tank: '—', size: '۴۸۰۰ × ۱۸۷۵ × ۱۴۶۰ میلی‌متر',
+    weight: '۲۰۵۰ کیلوگرم', fob: 21000, origins: ['china'],
+    note: 'سدان تمام‌برقی؛ خودروهای برقی معمولاً تعرفه تشویقی و معافیت‌های جداگانه دارند.'
+  },
+  {
+    id: 'x5', brand: 'بی‌ام‌و', model: 'X5', year: '۲۰۲۶',
+    cc: 3000, fuel: 'بنزینی', body: 'شاسی‌بلند', seats: 5, power: '۳۷۵ اسب بخار',
+    torque: '۵۲۰ نیوتون‌متر', gearbox: 'اتوماتیک ۸ سرعته', drive: 'چهارچرخ محرک (xDrive)',
+    economy: '۱۰٫۸ لیتر در ۱۰۰ کیلومتر', tank: '۸۳ لیتر', size: '۴۹۳۵ × ۲۰۰۴ × ۱۷۶۵ میلی‌متر',
+    weight: '۲۱۸۰ کیلوگرم', fob: 78000, origins: ['europe', 'uae'],
+    note: 'پیشرانه ۳٫۰ لیتر توربو شش‌سیلندر خطی؛ نسخه اروپایی و خلیج فارس.'
+  },
+  {
+    id: 'gle', brand: 'مرسدس بنز', model: 'GLE', year: '۲۰۲۶',
+    cc: 3000, fuel: 'بنزینی', body: 'شاسی‌بلند', seats: 5, power: '۳۸۱ اسب بخار',
+    torque: '۵۰۰ نیوتون‌متر', gearbox: 'اتوماتیک ۹ سرعته', drive: 'چهارچرخ محرک (4MATIC)',
+    economy: '۱۱٫۲ لیتر در ۱۰۰ کیلومتر', tank: '۸۵ لیتر', size: '۴۹۲۴ × ۲۰۱۰ × ۱۷۷۲ میلی‌متر',
+    weight: '۲۲۰۰ کیلوگرم', fob: 74000, origins: ['europe', 'uae'],
+    note: 'پیشرانه ۳٫۰ لیتر توربو با سیستم ۴MATIC؛ نسخه اروپایی و خلیج فارس.'
+  },
+  {
+    id: 'cayenne', brand: 'پورشه', model: 'کاین', year: '۲۰۲۶',
+    cc: 3000, fuel: 'بنزینی', body: 'شاسی‌بلند', seats: 5, power: '۳۵۳ اسب بخار',
+    torque: '۵۰۰ نیوتون‌متر', gearbox: 'اتوماتیک ۸ سرعته', drive: 'چهارچرخ محرک (AWD)',
+    economy: '۱۱٫۹ لیتر در ۱۰۰ کیلومتر', tank: '۹۰ لیتر', size: '۴۹۱۸ × ۱۹۸۳ × ۱۶۹۶ میلی‌متر',
+    weight: '۲۱۰۰ کیلوگرم', fob: 89000, origins: ['europe', 'uae'],
+    note: 'شاسی‌بلند اسپرت پورشه با پیشرانه ۳٫۰ لیتر توربو.'
+  },
+  {
+    id: 'tiguan', brand: 'فولکس‌واگن', model: 'تیگوان', year: '۲۰۲۶',
+    cc: 2000, fuel: 'بنزینی', body: 'شاسی‌بلند', seats: 5, power: '۲۰۴ اسب بخار',
+    torque: '۳۲۰ نیوتون‌متر', gearbox: 'دوکلاچه ۷ سرعته', drive: 'چهارچرخ محرک (4Motion)',
+    economy: '۸٫۱ لیتر در ۱۰۰ کیلومتر', tank: '۵۵ لیتر', size: '۴۵۰۹ × ۱۸۳۹ × ۱۶۷۵ میلی‌متر',
+    weight: '۱۷۰۰ کیلوگرم', fob: 31000, origins: ['europe', 'turkey', 'uae'],
+    note: 'کراس‌اوور آلمانی با پیشرانه ۲٫۰ لیتر توربو؛ نسخه ترکیه هم عرضه می‌شود.'
+  }
+];
+
+const carById = (id) => CARS.find((c) => c.id === id) || null;
+
 const UAE_DOCS = [
   { id: 'uae-1', label: 'گواهی صادرات (Export Certificate)' },
   { id: 'uae-2', label: 'فسخ ثبت / Deregistration' },
@@ -296,11 +705,11 @@ const IRAN_DOCS = [
 const BIOS = [
   {
     title: 'نسخه رسمی',
-    text: 'پلاک‌ایران\nسامانه ثبت و پیگیری شماره‌گذاری خودروهای وارداتی.\nاز گمرک دبی تا پلاک ایران، یک پرونده و یک کد رهگیری.\nپلاک ملی، گذر موقت، منطقه آزاد و ترانزیت.\n👇 ثبت درخواست'
+    text: 'کارپلاک\nسامانه ثبت و پیگیری شماره‌گذاری خودروهای وارداتی.\nاز امارات، ترکیه، چین، عراق، گرجستان و ۱۰ کشور دیگر تا پلاک ایران؛ یک پرونده و یک کد رهگیری.\nپلاک ملی، گذر موقت، منطقه آزاد و ترانزیت.\n👇 ثبت درخواست'
   },
   {
     title: 'نسخه کوتاه',
-    text: 'پلاک‌ایران | شماره‌گذاری خودرو وارداتی\nپلاک ملی · گذر موقت · منطقه آزاد · ترانزیت\nپیگیری پرونده گمرکی با یک کد\nثبت درخواست از لینک پایین'
+    text: 'کارپلاک | شماره‌گذاری خودرو وارداتی\n۱۵ کشور مبدأ · پلاک ملی · گذر موقت · منطقه آزاد · ترانزیت\nاستعلام قیمت تقریبی و پیگیری با یک کد\nثبت درخواست از لینک پایین'
   },
   {
     title: 'نسخه صمیمی',
@@ -311,7 +720,7 @@ const BIOS = [
 const CAPTIONS = [
   {
     title: 'معرفی سامانه',
-    text: 'خرید خودرو از امارات فقط خرید نیست؛ یک پرونده گمرکی و شماره‌گذاری است.\nدر پلاک‌ایران مشخصات مشتری، خودرو، مسیر و مدارک را یک‌جا ثبت کنید و کد رهگیری بگیرید.\n#پلاک_ایران #شماره_گذاری #خودرو_وارداتی #گمرک'
+    text: 'خرید خودرو از امارات، ترکیه، چین یا عراق فقط خرید نیست؛ یک پرونده گمرکی و شماره‌گذاری است.\nدر کارپلاک مشخصات مشتری، خودرو، مسیر و مدارک را یک‌جا ثبت کنید و کد رهگیری بگیرید.\n#کارپلاک #شماره_گذاری #خودرو_وارداتی #گمرک'
   },
   {
     title: 'پلاک ملی یا گذر موقت؟',
@@ -323,7 +732,7 @@ const CAPTIONS = [
   },
   {
     title: 'مدارک سمت ایران',
-    text: 'سمت ایران چه می‌خواهید؟\nاظهارنامه الکترونیکی، ارزیابی ارزش گمرکی، پرداخت حقوق ورودی، ترخیصیه، معاینه فنی و بیمه شخص ثالث.\nهمه در یک چک‌لیست تیک‌خور در پلاک‌ایران.\n#ترخیص_خودرو #گمرک_بندرعباس #شماره_گذاری'
+    text: 'سمت ایران چه می‌خواهید؟\nاظهارنامه الکترونیکی، ارزیابی ارزش گمرکی، پرداخت حقوق ورودی، ترخیصیه، معاینه فنی و بیمه شخص ثالث.\nهمه در یک چک‌لیست تیک‌خور در کارپلاک.\n#ترخیص_خودرو #گمرک_بندرعباس #شماره_گذاری'
   },
   {
     title: 'انبار گمرک',
@@ -339,7 +748,7 @@ const CAPTIONS = [
   },
   {
     title: 'پیگیری پرونده',
-    text: 'هشت وضعیت شفاف از «ثبت درخواست» تا «تحویل پلاک».\nکد رهگیری را نگه دارید؛ هر لحظه بدانید پرونده کجاست.\nبدون تماس تلفنی، بدون رفت‌وبرگشت به گمرک.\n#پیگیری_پرونده #شماره_گذاری #پلاک_ایران'
+    text: 'هشت وضعیت شفاف از «ثبت درخواست» تا «تحویل پلاک».\nکد رهگیری را نگه دارید؛ هر لحظه بدانید پرونده کجاست.\nبدون تماس تلفنی، بدون رفت‌وبرگشت به گمرک.\n#پیگیری_پرونده #شماره_گذاری #کارپلاک'
   }
 ];
 
@@ -353,9 +762,11 @@ const STORIES = [
 ];
 
 const HASHTAGS = [
-  { group: 'اصلی', tags: ['#پلاک_ایران', '#شماره_گذاری', '#خودرو_وارداتی'] },
+  { group: 'اصلی', tags: ['#کارپلاک', '#شماره_گذاری', '#خودرو_وارداتی'] },
   { group: 'گمرکی', tags: ['#گمرک', '#ترخیص_خودرو', '#اظهارنامه', '#حقوق_ورودی'] },
-  { group: 'مسیر', tags: ['#دبی', '#امارات', '#بندرعباس', '#جبل_علی', '#رو_رو'] },
+  { group: 'کشور مبدأ', tags: ['#امارات', '#ترکیه', '#چین', '#عراق', '#گرجستان', '#ارمنستان', '#آذربایجان'] },
+  { group: 'مرز ورودی', tags: ['#بازرگان', '#آستارا', '#نوردوز', '#شلمچه', '#سرخس', '#بندرعباس'] },
+  { group: 'مسیر', tags: ['#دبی', '#جبل_علی', '#رو_رو', '#کانتینر'] },
   { group: 'پلاک', tags: ['#پلاک_ملی', '#گذر_موقت', '#منطقه_آزاد', '#ترانزیت'] },
   { group: 'مخاطب', tags: ['#واردات_خودرو', '#خرید_خودرو', '#مشاوره_خودرو'] }
 ];
@@ -558,6 +969,345 @@ function renderRoute() {
         <ul>${s.tasks.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       </li>`).join('');
   }
+}
+
+function renderOriginBorders() {
+  const box = $('#originBorders');
+  if (!box) return;
+
+  box.innerHTML = ORIGINS.filter((o) => o.key !== 'other').map((o) => `
+    <article class="origin-card">
+      <div class="origin-head">
+        <h3>${esc(o.name)}</h3>
+        <span class="tag">${esc(o.days)}</span>
+      </div>
+      <p>${esc(o.note)}</p>
+      <dl class="origin-meta">
+        <div><dt>مرز ورودی ایران</dt><dd>${esc(o.entry.join(' · '))}</dd></div>
+        <div><dt>گمرک مقصد</dt><dd>${esc(o.customs.join(' · '))}</dd></div>
+        <div><dt>روش حمل</dt><dd>${esc(o.methods.map((m) => METHODS[m]).join(' · '))}</dd></div>
+      </dl>
+    </article>`).join('');
+}
+
+function setOptions(el, items, placeholder, preferred) {
+  if (!el) return;
+  const head = placeholder == null ? '' : `<option value="">${esc(placeholder)}</option>`;
+  el.innerHTML = head + items
+    .map((v) => `<option${v === preferred ? ' selected' : ''}>${esc(v)}</option>`)
+    .join('');
+}
+
+function wireOriginSelects() {
+  const country = $('#originCountry');
+  if (!country) return;
+
+  setOptions(country, ORIGINS.map((o) => o.name), 'انتخاب کنید…', 'امارات متحده عربی');
+
+  const apply = (name) => {
+    const o = ORIGINS.find((x) => x.name === name) || null;
+    const exits = o ? o.exits : unionOf('exits');
+    const entry = o ? o.entry : unionOf('entry');
+    const customs = o ? o.customs : unionOf('customs');
+    const methods = o ? o.methods.map((m) => METHODS[m]) : Object.keys(METHODS).map((k) => METHODS[k]);
+
+    setOptions($('#originPort'), exits, 'انتخاب کنید…', exits[0]);
+    setOptions($('#destPort'), entry, 'انتخاب کنید…', entry[0]);
+    setOptions($('#destCustoms'), customs, 'انتخاب کنید…', customs[0]);
+    setOptions($('#shippingMethod'), methods, 'انتخاب کنید…', methods[0]);
+
+    const cities = $('#uaeCities');
+    if (cities) cities.innerHTML = (o ? o.cities : []).map((c) => `<option>${esc(c)}</option>`).join('');
+  };
+
+  country.addEventListener('change', () => apply(country.value));
+  apply(country.value);
+}
+
+/* ==================== استعلام قیمت خودرو ==================== */
+const quoteState = { carId: '', origin: 'uae', method: '' };
+
+const normText = (v) => toLatin(v).toLowerCase()
+  .replace(/[\u200c\u200e\u200f]/g, ' ')
+  .replace(/[يى]/g, 'ی')
+  .replace(/ك/g, 'ک')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+function freightFor(originKey, method) {
+  const row = FREIGHT[originKey] || FREIGHT.other || {};
+  if (row[method] != null) return row[method];
+  const first = Object.keys(row)[0];
+  return first ? row[first] : 3000;
+}
+
+function selectedCar() {
+  return carById(quoteState.carId);
+}
+
+function renderCars() {
+  const box = $('#carResults');
+  if (!box) return;
+
+  const q = normText($('#carSearch') ? $('#carSearch').value : '');
+  const year = $('#carYear') ? $('#carYear').value : '';
+
+  const list = CARS.filter((c) => {
+    const hay = normText(c.brand + ' ' + c.model + ' ' + c.year + ' ' + c.fuel + ' ' + c.body);
+    const okQ = !q || hay.indexOf(q) >= 0;
+    const okY = !year || c.year === year;
+    return okQ && okY;
+  });
+
+  if (!list.length) {
+    box.innerHTML = '<p class="empty-state">مدلی با این جست‌وجو پیدا نشد؛ نام برند یا مدل دیگری را امتحان کنید.</p>';
+    return;
+  }
+
+  box.innerHTML = list.map((c) => {
+    const d = dutyFor(c.cc, c.fuel);
+    return `
+    <article class="car-card${c.id === quoteState.carId ? ' is-active' : ''}">
+      <div class="car-head">
+        <h3>${esc(c.brand)} ${esc(c.model)}</h3>
+        <span class="tag">${esc(c.year)}</span>
+      </div>
+      <p class="car-line">${esc(c.body)} · ${c.cc ? fa(c.cc) + ' سی‌سی' : 'برقی'} · ${esc(c.fuel)} · ${fa(c.seats)} نفر</p>
+      <dl class="car-meta">
+        <div><dt>قدرت</dt><dd>${esc(c.power)}</dd></div>
+        <div><dt>گیربکس</dt><dd>${esc(c.gearbox)}</dd></div>
+        <div><dt>قیمت پایه (FOB)</dt><dd>${money(c.fob)} دلار</dd></div>
+        <div><dt>حقوق ورودی پیشنهادی</dt><dd>${fa(d.rate)}٪ — ${esc(d.label)}</dd></div>
+      </dl>
+      <button type="button" class="btn btn-gold btn-sm" data-quote="${esc(c.id)}">استعلام قیمت این خودرو</button>
+    </article>`;
+  }).join('');
+}
+
+function calcQuote() {
+  const out = $('#quoteOut');
+  const car = selectedCar();
+  if (!out || !car) return;
+
+  const o = originByKey(quoteState.origin) || ORIGINS[0];
+  const method = quoteState.method || o.methods[0];
+  const entry = $('#quoteEntry') ? $('#quoteEntry').value : (o.entry[0] || '');
+
+  const fob = num($('#quoteFob') ? $('#quoteFob').value : car.fob);
+  const ship = num($('#quoteShip') ? $('#quoteShip').value : 0);
+  const dutyRate = num($('#quoteDuty') ? $('#quoteDuty').value : 0);
+  const vatRate = num($('#quoteVat') ? $('#quoteVat').value : 0);
+  const service = num($('#quoteService') ? $('#quoteService').value : 0);
+  const rate = num($('#quoteRate') ? $('#quoteRate').value : 0);
+
+  const cif = fob + ship;
+  const duty = cif * dutyRate / 100;
+  const vat = (cif + duty) * vatRate / 100;
+  const totalUsd = cif + duty + vat + service;
+
+  const row = (label, usd) => `
+    <tr>
+      <td>${esc(label)}</td>
+      <td>${money(usd)} دلار</td>
+      <td>${money(usd * rate)} تومان</td>
+    </tr>`;
+
+  out.innerHTML = `
+    <div class="quote-sum">
+      <span>قیمت تقریبی تمام‌شده در ایران</span>
+      <strong>${money(totalUsd * rate)} تومان</strong>
+      <small>حدود ${money(totalUsd)} دلار با نرخ ${money(rate)} تومان برای هر دلار</small>
+    </div>
+    <table>
+      ${row('قیمت پایه در کشور مبدأ (FOB)', fob)}
+      ${row('حمل و بیمه محموله', ship)}
+      ${row('ارزش گمرکی (CIF)', cif)}
+      ${row('حقوق ورودی ' + fa(dutyRate) + '٪', duty)}
+      ${row('مالیات بر ارزش افزوده ' + fa(vatRate) + '٪', vat)}
+      ${row('ترخیص، پلاک و خدمات داخلی', service)}
+    </table>
+    <p class="muted">
+      مسیر: ${esc(o.name)} → ${esc(entry)} · روش حمل: ${esc(METHODS[method] || '')} ·
+      تعرفه بر پایه ${esc(dutyFor(car.cc, car.fuel).label)}.
+      این عدد تقریبی است؛ ارزش گمرکی، درصد نهایی و هزینه‌ها را گمرک ایران تعیین می‌کند.
+    </p>`;
+}
+
+function applyQuoteDefaults() {
+  const car = selectedCar();
+  const o = originByKey(quoteState.origin) || ORIGINS[0];
+  const methods = o.methods.slice();
+  quoteState.method = methods.indexOf(quoteState.method) >= 0 ? quoteState.method : (methods[0] || 'container');
+
+  const methodSel = $('#quoteMethod');
+  if (methodSel) {
+    methodSel.innerHTML = methods
+      .map((m) => `<option value="${esc(m)}"${m === quoteState.method ? ' selected' : ''}>${esc(METHODS[m])}</option>`)
+      .join('');
+  }
+
+  const entrySel = $('#quoteEntry');
+  if (entrySel) {
+    entrySel.innerHTML = o.entry.map((v) => `<option>${esc(v)}</option>`).join('');
+  }
+
+  if ($('#quoteShip')) $('#quoteShip').value = fa(freightFor(o.key, quoteState.method));
+  if ($('#quoteService')) $('#quoteService').value = fa(SERVICE[quoteState.method] || 900);
+
+  if (car && $('#quoteDuty')) $('#quoteDuty').value = fa(dutyFor(car.cc, car.fuel).rate);
+
+  calcQuote();
+}
+
+function openQuote(id) {
+  const car = carById(id);
+  if (!car) return;
+
+  quoteState.carId = id;
+  const panel = $('#quotePanel');
+  if (panel) panel.hidden = false;
+
+  const box = $('#quoteCar');
+  if (box) {
+    box.innerHTML = `
+      <div class="car-head">
+        <h3>${esc(car.brand)} ${esc(car.model)}</h3>
+        <span class="tag">${esc(car.year)}</span>
+      </div>
+      <p class="car-line">${esc(car.note)}</p>
+      <dl class="spec-list">
+        <div><dt>سال ساخت</dt><dd>${esc(car.year)}</dd></div>
+        <div><dt>حجم موتور</dt><dd>${car.cc ? fa(car.cc) + ' سی‌سی' : 'تمام‌برقی'}</dd></div>
+        <div><dt>نوع سوخت</dt><dd>${esc(car.fuel)}</dd></div>
+        <div><dt>نوع بدنه</dt><dd>${esc(car.body)}</dd></div>
+        <div><dt>قدرت</dt><dd>${esc(car.power)}</dd></div>
+        <div><dt>گشتاور</dt><dd>${esc(car.torque)}</dd></div>
+        <div><dt>گیربکس</dt><dd>${esc(car.gearbox)}</dd></div>
+        <div><dt>سیستم محرک</dt><dd>${esc(car.drive)}</dd></div>
+        <div><dt>مصرف سوخت</dt><dd>${esc(car.economy)}</dd></div>
+        <div><dt>ظرفیت باک</dt><dd>${esc(car.tank)}</dd></div>
+        <div><dt>ابعاد</dt><dd>${esc(car.size)}</dd></div>
+        <div><dt>وزن</dt><dd>${esc(car.weight)}</dd></div>
+        <div><dt>سرنشین</dt><dd>${fa(car.seats)} نفر</dd></div>
+      </dl>`;
+  }
+
+  const origins = car.origins.map(originByKey).filter(Boolean);
+  quoteState.origin = origins[0] ? origins[0].key : 'uae';
+
+  const originSel = $('#quoteOrigin');
+  if (originSel) {
+    originSel.innerHTML = origins
+      .map((o) => `<option value="${esc(o.key)}">${esc(o.name)}</option>`)
+      .join('');
+    originSel.value = quoteState.origin;
+  }
+
+  if ($('#quoteFob')) $('#quoteFob').value = fa(car.fob);
+
+  applyQuoteDefaults();
+  renderCars();
+
+  if (panel) {
+    const y = panel.getBoundingClientRect().top + window.scrollY - 90;
+    window.scrollTo({ top: Math.max(y, 0), behavior: 'smooth' });
+  }
+}
+
+function prefillOrderFromQuote() {
+  const car = selectedCar();
+  if (!car) return;
+
+  resetWizard();
+
+  const o = originByKey(quoteState.origin);
+  const set = (id, val) => {
+    const el = document.getElementById(id);
+    if (el && val != null) el.value = val;
+  };
+
+  const makeMap = { 'بی‌وای‌دی': 'BYD' };
+  set('make', makeMap[car.brand] || car.brand);
+  set('model', car.model + ' ' + car.year);
+  set('year', toLatin(car.year));
+  set('engineCc', car.cc ? toLatin(String(car.cc)) : '');
+  set('fuelType', car.fuel);
+  set('bodyType', car.body);
+  set('originCountry', o ? o.name : '');
+
+  const country = $('#originCountry');
+  if (country) country.dispatchEvent(new Event('change'));
+
+  if (o) {
+    set('destPort', o.entry[0] || '');
+    set('destCustoms', o.customs[0] || '');
+  }
+  set('shippingMethod', METHODS[quoteState.method] || '');
+
+  toast('مشخصات خودرو در فرم درخواست پر شد', 'ok');
+}
+
+function initQuote() {
+  const yearSel = $('#carYear');
+  if (yearSel) {
+    const years = [];
+    CARS.forEach((c) => { if (years.indexOf(c.year) < 0) years.push(c.year); });
+    years.sort((a, b) => num(b) - num(a));
+    setOptions(yearSel, years, 'همه سال‌ها', '');
+  }
+
+  const search = $('#carSearch');
+  if (search) search.addEventListener('input', renderCars);
+
+  const box = $('#carResults');
+  if (box) {
+    box.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-quote]');
+      if (!btn) return;
+      openQuote(btn.dataset.quote);
+    });
+  }
+
+  const originSel = $('#quoteOrigin');
+  if (originSel) {
+    originSel.addEventListener('change', () => {
+      quoteState.origin = originSel.value;
+      applyQuoteDefaults();
+    });
+  }
+
+  const methodSel = $('#quoteMethod');
+  if (methodSel) {
+    methodSel.addEventListener('change', () => {
+      quoteState.method = methodSel.value;
+      if ($('#quoteShip')) $('#quoteShip').value = fa(freightFor(quoteState.origin, methodSel.value));
+      if ($('#quoteService')) $('#quoteService').value = fa(SERVICE[methodSel.value] || 900);
+      calcQuote();
+    });
+  }
+
+  const entrySel = $('#quoteEntry');
+  if (entrySel) entrySel.addEventListener('change', calcQuote);
+
+  ['#quoteFob', '#quoteShip', '#quoteDuty', '#quoteVat', '#quoteService', '#quoteRate'].forEach((sel) => {
+    const el = $(sel);
+    if (el) el.addEventListener('input', calcQuote);
+  });
+
+  const calcBtn = $('#quoteCalcBtn');
+  if (calcBtn) {
+    calcBtn.addEventListener('click', () => {
+      calcQuote();
+      toast('قیمت تقریبی محاسبه شد', 'ok');
+    });
+  }
+
+  const orderBtn = $('#quoteOrderBtn');
+  if (orderBtn) orderBtn.addEventListener('click', prefillOrderFromQuote);
+
+  if ($('#quoteRate')) $('#quoteRate').value = fa('110000');
+
+  renderCars();
 }
 
 function renderDocs() {
@@ -882,11 +1632,13 @@ function resetWizard() {
   clearInvalid();
   wizard.current = 1;
   wizard.max = 1;
+  wireOriginSelects();
   setStep(1);
 }
 
 function initWizard() {
   renderPlateOptions();
+  wireOriginSelects();
 
   const form = $('#orderForm');
   if (!form) return;
@@ -2809,7 +3561,7 @@ function initMarket() {
 }
 
 /* ==================== مسیریابی ==================== */
-const ROUTES = ['home', 'order', 'plates', 'market', 'route', 'track', 'marketing', 'about', 'admin'];
+const ROUTES = ['home', 'quote', 'order', 'plates', 'market', 'route', 'track', 'marketing', 'about', 'admin'];
 
 function navigate() {
   const raw = String(location.hash || '').replace(/^#\/?/, '').split('?')[0];
@@ -2834,9 +3586,11 @@ function init() {
   renderPlates();
   renderFaq();
   renderRoute();
+  renderOriginBorders();
   renderDocs();
   renderMarket();
   initWizard();
+  initQuote();
   initTrack();
   initEstimator();
   initContact();
