@@ -20,7 +20,7 @@ jobs:
       - name: Syntax check
         run: |
           node --check server.js
-          node --check app.js
+          node --check karplak/app.js
 
       - name: Smoke test API
         run: |

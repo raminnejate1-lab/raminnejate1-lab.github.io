@@ -21,13 +21,19 @@ const MAX_BODY = 200 * 1024;
 const DEMO_PASSWORD = 'demo1234';
 const ADMIN_CODE = process.env.ADMIN_CODE || '';
 
-const STATIC_FILES = new Set(['index.html', 'app.js', 'styles.css', 'favicon.png', 'apple-touch-icon.png']);
+const STATIC_FILES = new Set([
+  'karplak/index.html',
+  'karplak/app.js',
+  'karplak/styles.css',
+  'karplak/favicon.png',
+  'karplak/apple-touch-icon.png'
+]);
 const MIME = {
-  'index.html': 'text/html; charset=utf-8',
-  'app.js': 'application/javascript; charset=utf-8',
-  'styles.css': 'text/css; charset=utf-8',
-  'favicon.png': 'image/png',
-  'apple-touch-icon.png': 'image/png'
+  'karplak/index.html': 'text/html; charset=utf-8',
+  'karplak/app.js': 'application/javascript; charset=utf-8',
+  'karplak/styles.css': 'text/css; charset=utf-8',
+  'karplak/favicon.png': 'image/png',
+  'karplak/apple-touch-icon.png': 'image/png'
 };
 
 /* ---------------- داده نمونه ---------------- */
@@ -647,7 +653,8 @@ async function handleApi(req, res, url) {
 
 /* ---------------- فایل‌های سایت ---------------- */
 function serveStatic(res, pathname) {
-  const name = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+  const rel = pathname === '/' ? '' : pathname.replace(/^\/+/, '').replace(/^karplak\//, '');
+  const name = 'karplak/' + (rel || 'index.html');
 
   if (!STATIC_FILES.has(name)) return sendText(res, 404, 'not found');
 
