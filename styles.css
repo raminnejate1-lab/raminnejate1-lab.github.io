@@ -915,3 +915,16 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 @media (max-width:900px){
   .quote-search,.cars-grid,.quote-layout,.origins-grid{grid-template-columns:1fr}
 }
+
+
+/* ============ اصلاح جدول برآورد و شش‌گام در موبایل ============ */
+.estimate-out td{white-space:nowrap}
+
+@media (max-width:760px){
+  .step-label{display:none!important}
+  .stepper{gap:.25rem}
+  .step{padding:.4rem .45rem;justify-content:center}
+  .estimate-out table{font-size:.76rem}
+  .estimate-out td{padding:.45rem .15rem}
+  .quote-sum strong{font-size:1.2rem}
+}
