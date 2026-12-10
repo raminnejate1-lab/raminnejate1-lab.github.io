@@ -23,6 +23,8 @@
 
 *,*::before,*::after{box-sizing:border-box}
 
+[hidden]{display:none!important}
+
 html{scroll-behavior:smooth}
 
 body{
@@ -343,8 +345,9 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .step-title{font-size:1.25rem;margin-bottom:.2rem}
 .step-sub{color:var(--muted);font-size:.87rem;margin-bottom:1.1rem}
 
-.wizard-nav{display:flex;align-items:center;gap:.6rem;margin-top:1.4rem;padding-top:1.1rem;border-top:1px dashed var(--line)}
+.wizard-nav{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem;padding-top:1.1rem;border-top:1px dashed var(--line)}
 .wizard-nav .spacer{flex:1}
+.wizard-nav .btn{flex:0 1 auto;min-width:0}
 
 /* ============ انتخاب پلاک ============ */
 .plate-picker{display:grid;grid-template-columns:1.5fr 1fr;gap:1.2rem;align-items:start;margin-bottom:.6rem}
