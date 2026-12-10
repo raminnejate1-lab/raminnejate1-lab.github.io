@@ -13,7 +13,7 @@ const crypto = require('crypto');
 const PORT = Number(process.env.PORT || 8080);
 const HOST = '0.0.0.0';
 const ROOT = __dirname;
-const DATA_DIR = path.join(ROOT, 'data');
+const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(ROOT, 'data'));
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 
 const SESSION_DAYS = 30;
@@ -21,11 +21,13 @@ const MAX_BODY = 200 * 1024;
 const DEMO_PASSWORD = 'demo1234';
 const ADMIN_CODE = process.env.ADMIN_CODE || '';
 
-const STATIC_FILES = new Set(['index.html', 'app.js', 'styles.css']);
+const STATIC_FILES = new Set(['index.html', 'app.js', 'styles.css', 'favicon.png', 'apple-touch-icon.png']);
 const MIME = {
   'index.html': 'text/html; charset=utf-8',
   'app.js': 'application/javascript; charset=utf-8',
-  'styles.css': 'text/css; charset=utf-8'
+  'styles.css': 'text/css; charset=utf-8',
+  'favicon.png': 'image/png',
+  'apple-touch-icon.png': 'image/png'
 };
 
 /* ---------------- داده نمونه ---------------- */
@@ -122,10 +124,67 @@ function checkPassword(account, password) {
   }
 }
 
-function loadDb() {
+/* ---------------- ذخیره‌سازی ابری (اختیاری) ----------------
+   اگر UPSTASH_REDIS_REST_URL و UPSTASH_REDIS_REST_TOKEN تنظیم شده باشند،
+   کل پایگاه داده در یک کلید رِدیس نگه داشته می‌شود تا با ری‌استارت یا
+   بازنشر سرور، حساب‌ها، آگهی‌ها و پیام‌ها از دست نروند.
+   ------------------------------------------------------------ */
+const REMOTE = {
+  url: String(process.env.UPSTASH_REDIS_REST_URL || '').replace(/\/+$/, ''),
+  token: String(process.env.UPSTASH_REDIS_REST_TOKEN || ''),
+  key: process.env.DB_KEY || 'plakiran:db',
+  on: false
+};
+REMOTE.on = Boolean(REMOTE.url && REMOTE.token);
+
+async function remoteGet() {
+  if (!REMOTE.on) return null;
+
   try {
-    const raw = fs.readFileSync(DB_FILE, 'utf8');
-    db = JSON.parse(raw);
+    const res = await fetch(REMOTE.url + '/get/' + encodeURIComponent(REMOTE.key), {
+      headers: { Authorization: 'Bearer ' + REMOTE.token },
+      signal: AbortSignal.timeout(8000)
+    });
+    const data = await res.json();
+    return typeof data.result === 'string' ? data.result : null;
+  } catch (err) {
+    console.error('remote read failed: ' + err.message);
+    return null;
+  }
+}
+
+let remoteQueue = Promise.resolve();
+
+function remoteSet(raw) {
+  if (!REMOTE.on) return;
+
+  remoteQueue = remoteQueue.then(async () => {
+    try {
+      await fetch(REMOTE.url + '/set/' + encodeURIComponent(REMOTE.key), {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + REMOTE.token, 'Content-Type': 'text/plain' },
+        body: raw,
+        signal: AbortSignal.timeout(8000)
+      });
+    } catch (err) {
+      console.error('remote write failed: ' + err.message);
+    }
+  });
+}
+
+async function loadDb() {
+  let raw = await remoteGet();
+
+  if (!raw) {
+    try {
+      raw = fs.readFileSync(DB_FILE, 'utf8');
+    } catch (err) {
+      raw = null;
+    }
+  }
+
+  try {
+    db = raw ? JSON.parse(raw) : null;
   } catch (err) {
     db = null;
   }
@@ -140,17 +199,22 @@ function loadDb() {
 
   seed();
   saveDb();
+  console.log('storage: ' + (REMOTE.on ? 'cloud (redis key ' + REMOTE.key + ')' : 'file ' + DB_FILE));
 }
 
 function saveDb() {
+  const raw = JSON.stringify(db);
+
   try {
     fs.mkdirSync(DATA_DIR, { recursive: true });
     const tmp = DB_FILE + '.tmp';
-    fs.writeFileSync(tmp, JSON.stringify(db));
+    fs.writeFileSync(tmp, raw);
     fs.renameSync(tmp, DB_FILE);
   } catch (err) {
     /* اگر نوشتن ممکن نشد، فقط در حافظه ادامه می‌دهیم */
   }
+
+  remoteSet(raw);
 }
 
 function seed() {
@@ -302,6 +366,7 @@ async function handleApi(req, res, url) {
     if (p === '/api/health' && method === 'GET') {
       return sendJson(res, 200, {
         ok: true,
+        storage: REMOTE.on ? 'cloud' : 'file',
         members: db.members.length,
         listings: db.listings.length,
         messages: db.messages.length
@@ -598,7 +663,6 @@ function serveStatic(res, pathname) {
 }
 
 /* ---------------- سرور ---------------- */
-loadDb();
 
 const server = http.createServer((req, res) => {
   let url;
@@ -621,6 +685,11 @@ const server = http.createServer((req, res) => {
   sendText(res, 405, 'method not allowed');
 });
 
-server.listen(PORT, HOST, () => {
-  console.log('PlakIran server listening on http://' + HOST + ':' + PORT);
+loadDb().then(() => {
+  server.listen(PORT, HOST, () => {
+    console.log('PlakIran server listening on http://' + HOST + ':' + PORT);
+  });
+}).catch((err) => {
+  console.error('startup failed: ' + err.message);
+  process.exit(1);
 });

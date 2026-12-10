@@ -1,0 +1,78 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Syntax check
+        run: |
+          node --check server.js
+          node --check app.js
+
+      - name: Smoke test API
+        run: |
+          set -e
+          PORT=8099 node server.js &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8099/api/health > /dev/null 2>&1; then break; fi
+            sleep 1
+          done
+
+          echo '--- health'
+          curl -fsS http://127.0.0.1:8099/api/health
+
+          echo '--- signup'
+          SIGNUP=$(curl -fsS -X POST http://127.0.0.1:8099/api/signup \
+            -H 'Content-Type: application/json' \
+            -d '{"phone":"09120000001","password":"secret123","profile":{"name":"تست خودکار","role":"buyer"}}')
+
+          echo "$SIGNUP"
+
+          ME=$(echo "$SIGNUP" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).member.id))")
+          test -n "$ME"
+
+          echo '--- login'
+          TOKEN=$(curl -fsS -X POST http://127.0.0.1:8099/api/login \
+            -H 'Content-Type: application/json' \
+            -d '{"phone":"09120000001","password":"secret123"}' \
+            | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).token||''))")
+
+          test -n "$TOKEN"
+
+          echo '--- me'
+          curl -fsS http://127.0.0.1:8099/api/me -H "Authorization: Bearer $TOKEN"
+
+          echo '--- message'
+          OTHER=$(ME="$ME" curl -fsS http://127.0.0.1:8099/api/members \
+            | ME="$ME" node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const me=process.env.ME;const m=JSON.parse(s).members.find(x=>x.id!==me);console.log(m.id)})")
+
+          test -n "$OTHER"
+
+          curl -fsS -X POST "http://127.0.0.1:8099/api/threads/$OTHER" \
+            -H 'Content-Type: application/json' \
+            -H "Authorization: Bearer $TOKEN" \
+            -d '{"text":"سلام از تست خودکار"}'
+
+          echo '--- threads'
+          curl -fsS http://127.0.0.1:8099/api/threads -H "Authorization: Bearer $TOKEN"
+
+          echo '--- static'
+          curl -fsS -o /dev/null -w 'index %{http_code}\n' http://127.0.0.1:8099/
+          curl -fsS -o /dev/null -w 'app.js %{http_code}\n' http://127.0.0.1:8099/app.js
+          curl -fsS -o /dev/null -w 'icon %{http_code}\n' http://127.0.0.1:8099/favicon.png
