@@ -76,3 +76,50 @@ jobs:
           curl -fsS -o /dev/null -w 'index %{http_code}\n' http://127.0.0.1:8099/
           curl -fsS -o /dev/null -w 'app.js %{http_code}\n' http://127.0.0.1:8099/app.js
           curl -fsS -o /dev/null -w 'icon %{http_code}\n' http://127.0.0.1:8099/favicon.png
+
+
+      - name: Persistence test with stub KV
+        run: |
+          set -e
+
+          node .github/kv-stub.js &
+          STUB_PID=$!
+          SERVER_PID=''
+          trap 'kill $STUB_PID $SERVER_PID 2>/dev/null || true' EXIT
+
+          wait_health() {
+            for i in $(seq 1 30); do
+              if curl -fsS http://127.0.0.1:8097/api/health > /dev/null 2>&1; then return 0; fi
+              sleep 1
+            done
+            return 1
+          }
+
+          export PORT=8097
+          export UPSTASH_REDIS_REST_URL=http://127.0.0.1:8098
+          export UPSTASH_REDIS_REST_TOKEN=test-token
+          export DB_KEY=test:db
+          export DATA_DIR=$(mktemp -d)
+
+          node server.js & SERVER_PID=$!
+          wait_health
+
+          echo '--- health (cloud)'
+          curl -fsS http://127.0.0.1:8097/api/health
+
+          curl -fsS -X POST http://127.0.0.1:8097/api/signup \
+            -H 'Content-Type: application/json' \
+            -d '{"phone":"09120000002","password":"secret123","profile":{"name":"ذخیره ابری"}}' > /dev/null
+
+          sleep 2
+          kill $SERVER_PID
+          wait $SERVER_PID 2>/dev/null || true
+
+          export DATA_DIR=$(mktemp -d)
+          node server.js & SERVER_PID=$!
+          wait_health
+
+          echo '--- login after restart with empty data dir'
+          curl -fsS -X POST http://127.0.0.1:8097/api/login \
+            -H 'Content-Type: application/json' \
+            -d '{"phone":"09120000002","password":"secret123"}'
