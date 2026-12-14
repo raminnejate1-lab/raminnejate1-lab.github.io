@@ -6859,6 +6859,13 @@ function renderCostPage() {
     $('#costFxCustoms').value = String(fxCustomsValue());
   }
 
+  ['costFob', 'costFxMarket', 'costFxCustoms'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el || el.dataset.bound) return;
+    el.dataset.bound = '1';
+    el.addEventListener('input', calcCost);
+  });
+
   renderCostCar();
   loadFxRate();
 }
