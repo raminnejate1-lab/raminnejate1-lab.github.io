@@ -6210,7 +6210,7 @@ function coreCars() {
   const base = Array.isArray(saved) && saved.length ? saved : EXCEL_CARS;
   return base.map((c) => ({
     ...c,
-    year: c.year || officialYear(c),
+    year: fa(toLatin(String(c.year || officialYear(c)))),
     source: c.source || 'مشخصات رسمی سازنده؛ سال عرضه کنترل شود'
   }));
 }
