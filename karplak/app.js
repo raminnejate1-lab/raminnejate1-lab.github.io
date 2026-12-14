@@ -6648,3 +6648,258 @@ document.addEventListener('change', (e) => {
 document.addEventListener('input', (e) => {
   if (e.target && e.target.id === 'costFob') calcCost();
 });
+
+
+
+/* ============================================================
+   نرخ دلار خرید و حمل + دلار گمرکی
+   بازار آزاد از منبع TGJU؛ اگر قطع شود، آخرین نرخ مدیر با تاریخ.
+   هیچ نرخی ساخته یا حدس زده نمی‌شود.
+   ============================================================ */
+const K_FX = 'karplak.fx';
+
+const FX = {
+  market: null,
+  customs: null,
+  source: '',
+  at: '',
+  fetched: false,
+  userMarket: false
+};
+
+function fxSaved() {
+  const saved = DB.get(K_FX, null);
+  return saved && typeof saved === 'object' ? saved : null;
+}
+
+function fxAdminMarket() {
+  const saved = fxSaved();
+  if (saved && saved.market > 0) return { value: Number(saved.market), at: saved.at || 'بدون تاریخ' };
+  return { value: 287000, at: '۲۳ آذر ۱۴۰۵' };
+}
+
+function fxAdminCustoms() {
+  const saved = fxSaved();
+  if (saved && saved.customs > 0) return Number(saved.customs);
+  return 131000;
+}
+
+function fxMarketValue() {
+  const el = $('#costFxMarket');
+  const v = el ? num(el.value) : 0;
+  return v > 0 ? v : FX.market || fxAdminMarket().value;
+}
+
+function fxCustomsValue() {
+  const el = $('#costFxCustoms');
+  const v = el ? num(el.value) : 0;
+  return v > 0 ? v : FX.customs || fxAdminCustoms();
+}
+
+function renderFxNote(text) {
+  const note = $('#fxMarketNote');
+  if (note) note.textContent = text;
+}
+
+async function loadFxRate() {
+  if (!FX.market) {
+    const admin = fxAdminMarket();
+    FX.market = admin.value;
+    FX.customs = fxAdminCustoms();
+    if ($('#costFxMarket') && !$('#costFxMarket').value) $('#costFxMarket').value = String(admin.value);
+    if ($('#costFxCustoms') && !$('#costFxCustoms').value) $('#costFxCustoms').value = String(FX.customs);
+  }
+
+  renderFxNote('نرخ بازار آزاد در حال دریافت… (منبع: TGJU)');
+
+  try {
+    const res = await fetch('https://api.tgju.org/v1/market/indicator/summary-table-data/price_dollar_rl', { cache: 'no-store' });
+    const data = await res.json();
+    const row = data && Array.isArray(data.data) ? data.data[0] : null;
+    if (!row) throw new Error('empty');
+
+    const toman = Math.round(num(row[1]) / 10);
+    if (!(toman > 0)) throw new Error('bad price');
+
+    FX.fetched = true;
+    FX.source = 'TGJU';
+    FX.at = row[7] ? fa(toStr(row[7])) : '';
+    FX.market = toman;
+
+    const market = $('#costFxMarket');
+    if (market && !FX.userMarket) market.value = String(toman);
+
+    renderFxNote('منبع: TGJU · تاریخ نرخ: ' + (FX.at || '—') + ' · ساعت دریافت: ' + new Date().toLocaleTimeString('fa-IR'));
+    calcCost();
+  } catch (err) {
+    FX.fetched = false;
+    const admin = fxAdminMarket();
+    FX.market = admin.value;
+    if ($('#costFxMarket') && !$('#costFxMarket').value) $('#costFxMarket').value = String(admin.value);
+
+    renderFxNote('دریافت خودکار قطع شد · آخرین نرخ ثبت‌شده توسط مدیر: ' + money(admin.value) + ' تومان · تاریخ: ' + admin.at + ' (نرخ امروز نیست)');
+    calcCost();
+  }
+}
+
+function toStr(v) {
+  return String(v == null ? '' : v);
+}
+
+function calcCost() {
+  const out = $('#costOut');
+  if (!out) return;
+
+  const car = costSelectedCar();
+  if (!car) {
+    out.innerHTML = '<p class="hint">اول خودرو را انتخاب کنید.</p>';
+    return;
+  }
+
+  const price = num($('#costFob') ? $('#costFob').value : '');
+  const dutyRate = dutyRateFor(car);
+
+  if (!(price > 0)) {
+    out.innerHTML = '<p class="hint">قیمت خرید خودرو (دلار) را وارد کنید؛ بقیه خودکار محاسبه می‌شود.</p>';
+    return;
+  }
+
+  const fxMarket = fxMarketValue();
+  const fxCustoms = fxCustomsValue();
+
+  const freight = rateValue('freightUsd');
+  const insurance = price * rateValue('insurancePct');
+  const cif = price + freight + insurance;
+  const basis = cif;
+
+  const duty = basis * (dutyRate == null ? 0 : dutyRate);
+  const vat = (basis + duty) * rateValue('vat');
+  const crescent = duty * rateValue('crescent');
+  const waste = basis * rateValue('waste');
+  const levy = car.fuel === 'برقی' ? 0 : basis * rateValue('levy');
+  const levy5 = price * rateValue('levy5');
+  const standard = cif * rateValue('standard');
+  const scrap = basis * rateValue('scrap');
+  const registration = basis * rateValue('registration');
+  const transfer = basis * rateValue('transfer');
+  const service = rateValue('serviceUsd');
+
+  const marketRows = [
+    ['قیمت خرید خودرو', price, fxMarket],
+    ['حمل', freight, fxMarket],
+    ['بیمه', insurance, fxMarket],
+    ['CIF (قیمت خرید + حمل + بیمه)', cif, fxMarket]
+  ];
+
+  const customsRows = [
+    ['حقوق ورودی ' + fa(Math.round((dutyRate || 0) * 100)) + '٪', duty, fxCustoms],
+    ['ارزش افزوده', vat, fxCustoms],
+    ['هلال احمر', crescent, fxCustoms],
+    ['پسماند', waste, fxCustoms],
+    ['عوارض واردات', levy, fxCustoms],
+    ['عوارض ۵٪', levy5, fxCustoms],
+    ['استاندارد', standard, fxCustoms],
+    ['اسقاط', scrap, fxCustoms],
+    ['شماره‌گذاری', registration, fxCustoms],
+    ['مالیات نقل‌وانتقال', transfer, fxCustoms],
+    ['ترخیص، پلاک و خدمات', service, fxCustoms]
+  ];
+
+  const totalToman = marketRows.concat(customsRows).reduce((sum, row) => sum + row[1] * row[2], 0);
+  const totalUsd = marketRows.concat(customsRows).reduce((sum, row) => sum + row[1], 0);
+
+  const rowHtml = (rows) => rows.map(([label, value, fx]) => `
+    <tr>
+      <td>${esc(label)}</td>
+      <td>${money(value)} دلار</td>
+      <td>${money(value * fx)} تومان</td>
+    </tr>`).join('');
+
+  out.innerHTML = `
+    <div class="quote-sum">
+      <span>جمع برآورد تا شماره‌گذاری</span>
+      <strong>${money(totalToman)} تومان</strong>
+      <small>حدود ${money(totalUsd)} دلار · خرید و حمل با نرخ ${money(fxMarket)} · گمرک با نرخ ${money(fxCustoms)}</small>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>قلم</th><th>دلار</th><th>تومان</th></tr></thead>
+        <tbody>
+          ${rowHtml(marketRows)}
+          ${rowHtml(customsRows)}
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">
+      نرخ خرید و حمل: ${FX.fetched ? 'بازار آزاد ' + money(fxMarket) + ' از TGJU · ' + esc(FX.at) : 'آخرین نرخ مدیر ' + money(fxMarket) + ' · ' + esc(fxAdminMarket().at) + ' (نرخ امروز نیست)'} ·
+      نرخ گمرکی: ${money(fxCustoms)} (پیش‌فرض ۱۳۱٬۰۰۰، قابل تغییر).
+      حمل، بیمه و خدمات فرض قابل ویرایش‌اند؛ برآورد است، قیمت قطعی و مجوز واردات نیست.
+    </p>`;
+}
+
+function renderCostPage() {
+  renderRegulation();
+  fillCostSelects();
+
+  const pre = DB.get('karplak.prefill', null);
+
+  if (pre) {
+    DB.del('karplak.prefill');
+    if ($('#costBrand')) $('#costBrand').value = pre.brand || 'Toyota';
+    fillCostSelects();
+    if ($('#costModel')) $('#costModel').value = pre.model || '';
+    fillCostSelects();
+    if ($('#costYear') && pre.year && COST_YEARS.indexOf(String(pre.year)) >= 0) {
+      $('#costYear').value = String(pre.year);
+    }
+    if ($('#costFob') && pre.priceUsd > 0) $('#costFob').value = String(Math.round(pre.priceUsd));
+  }
+
+  if ($('#costFxCustoms') && !$('#costFxCustoms').value) {
+    $('#costFxCustoms').value = String(fxCustomsValue());
+  }
+
+  renderCostCar();
+  loadFxRate();
+}
+
+document.addEventListener('input', (e) => {
+  const id = e.target && e.target.id;
+  if (id === 'costFxMarket') {
+    FX.userMarket = true;
+    const v = num(e.target.value);
+    if (v > 0) {
+      FX.market = v;
+      renderFxNote('نرخ واردشده توسط شما: ' + money(v) + ' تومان · بر پایه نرخ بازار آزاد ' + (FX.fetched ? 'TGJU (' + esc(FX.at) + ')' : 'ثبت‌شده توسط مدیر (' + esc(fxAdminMarket().at) + ')'));
+    }
+    calcCost();
+  }
+  if (id === 'costFxCustoms') calcCost();
+});
+
+document.addEventListener('input', (e) => {
+  const id = e.target && e.target.id;
+  if (id !== 'adminFx' && id !== 'adminFxDate' && id !== 'adminFxCustoms') return;
+  const saved = DB.get(K_FX, {}) || {};
+  const marketEl = $('#adminFx');
+  const dateEl = $('#adminFxDate');
+  const customsEl = $('#adminFxCustoms');
+  DB.set(K_FX, {
+    market: marketEl ? num(marketEl.value) : saved.market,
+    at: dateEl ? dateEl.value : saved.at,
+    customs: customsEl ? num(customsEl.value) : saved.customs
+  });
+});
+
+window.setTimeout(() => {
+  const saved = fxSaved();
+  if (saved) {
+    if (saved.market > 0 && $('#adminFx')) $('#adminFx').value = String(saved.market);
+    if (saved.at && $('#adminFxDate')) $('#adminFxDate').value = saved.at;
+    if (saved.customs > 0 && $('#adminFxCustoms')) $('#adminFxCustoms').value = String(saved.customs);
+  } else if ($('#adminFx')) {
+    $('#adminFx').value = '287000';
+    $('#adminFxDate').value = '۱۴۰۵/۰۹/۲۳';
+    $('#adminFxCustoms').value = '131000';
+  }
+}, 0);

@@ -747,10 +747,20 @@
       </section>
 
       <section class="block">
-        <header class="block-head"><h2>۲) قیمت خرید</h2><p>فقط قیمت خرید به دلار؛ همه هزینه‌ها خودکار از نرخ‌ها محاسبه می‌شود.</p></header>
+        <header class="block-head"><h2>۲) قیمت خرید و نرخ‌ها</h2><p>فقط قیمت خرید خودرو؛ نرخ دلار خرید و حمل خودکار از بازار آزاد می‌آید و قابل تغییر است.</p></header>
         <div class="grid grid--2">
-          <div class="field"><label for="costFob">قیمت خرید (دلار) <em>*</em></label><input class="input" id="costFob" type="text" inputmode="numeric" placeholder="مثال: ۴۸۰۰۰"></div>
+          <div class="field"><label for="costFob">قیمت خرید خودرو (دلار) <em>*</em></label><input class="input" id="costFob" type="text" inputmode="numeric" placeholder="مثال: ۴۸۰۰۰"></div>
           <div class="field"><label for="costDuty">نرخ حقوق ورودی (٪)</label><input class="input" id="costDuty" type="text" readonly></div>
+          <div class="field">
+            <label for="costFxMarket">دلار خرید خودرو و حمل (تومان)</label>
+            <input class="input" id="costFxMarket" type="text" inputmode="numeric" placeholder="۲۸۷٬۰۰۰">
+            <small class="hint" id="fxMarketNote">در حال دریافت نرخ بازار آزاد…</small>
+          </div>
+          <div class="field">
+            <label for="costFxCustoms">دلار گمرکی (تومان)</label>
+            <input class="input" id="costFxCustoms" type="text" inputmode="numeric" placeholder="۱۳۱٬۰۰۰">
+            <small class="hint">پیش‌فرض ۱۳۱٬۰۰۰؛ قابل تغییر توسط مشتری.</small>
+          </div>
         </div>
         <details class="rates-box">
           <summary>نرخ‌ها و منبع هر نرخ (قابل ویرایش)</summary>
@@ -1900,11 +1910,11 @@
       </div>
 
       <div class="grid grid--3">
-        <div class="field"><label for="adminFx">نرخ دلار (تومان)</label><input class="input" id="adminFx" type="text" inputmode="numeric"></div>
-        <div class="field"><label for="adminAed">تبدیل AED به دلار</label><input class="input" id="adminAed" type="text" inputmode="decimal"></div>
-        <div class="field"><label for="adminEur">تبدیل EUR به دلار</label><input class="input" id="adminEur" type="text" inputmode="decimal"></div>
+        <div class="field"><label for="adminFx">نرخ بازار آزاد (تومان)</label><input class="input" id="adminFx" type="text" inputmode="numeric"><small class="hint">آخرین نرخ ثبت‌شده توسط مدیر</small></div>
+        <div class="field"><label for="adminFxDate">تاریخ این نرخ</label><input class="input" id="adminFxDate" type="text" placeholder="۱۴۰۵/۰۹/۲۳"></div>
+        <div class="field"><label for="adminFxCustoms">دلار گمرکی (تومان)</label><input class="input" id="adminFxCustoms" type="text" inputmode="numeric" placeholder="۱۳۱٬۰۰۰"></div>
       </div>
-      <p class="hint">این نرخ‌ها برای تبدیل قیمت آگهی‌هایی است که ارزشان دلار نیست؛ فقط پنل مدیر.</p>
+      <p class="hint">اگر دریافت خودکار نرخ بازار آزاد قطع شد، همین آخرین نرخ مدیر با تاریخ نمایش داده می‌شود و «نرخ امروز» نامیده نمی‌شود. فقط پنل مدیر.</p>
 
       <section class="block">
         <header class="block-head"><h2>مدل‌های نیازمند بررسی</h2><p>مدلی که سال، سوخت یا حجم موتور تأییدشده ندارد در محاسبه نمایش داده نمی‌شود و فهرستش اینجاست.</p></header>
@@ -2010,6 +2020,6 @@
   </div>
 </noscript>
 
-<script src="app.js?v=15" defer></script>
+<script src="app.js?v=16" defer></script>
 </body>
 </html>
