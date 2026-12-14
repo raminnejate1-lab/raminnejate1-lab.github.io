@@ -5618,8 +5618,7 @@ function renderCostPage() {
 function costSelectedCar() {
   const brand = fieldValue('costBrand');
   const model = fieldValue('costModel');
-  const year = fieldValue('costYear');
-  return coreCars().find((c) => c.brand === brand && c.model === model && (!year || c.year === year)) || null;
+  return coreCars().find((c) => c.brand === brand && c.model === model) || null;
 }
 
 function fillCostSelects() {
