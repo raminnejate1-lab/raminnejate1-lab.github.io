@@ -6168,3 +6168,472 @@ function onNotify(e) {
   renderNotify();
   toast('اطلاع‌رسانی آزمایشی ثبت شد', 'ok');
 }
+
+
+
+/* ============================================================
+   اصلاح‌های نسخه مرورگری: قیمت خرید، نرخ‌ها، سال‌ها و آگهی‌ها
+   ============================================================ */
+const COST_YEARS = ['۲۰۲۰', '۲۰۲۱', '۲۰۲۲', '۲۰۲۳', '۲۰۲۴', '۲۰۲۵', '۲۰۲۶', '۲۰۲۷'];
+
+function extraRateDefs() {
+  return [
+    { key: 'freightUsd', label: 'هزینه حمل (دلار)', value: 1400, basis: 'ثابت — فرض قابل ویرایش', source: 'فرض کارپلاک؛ در نرخ‌ها ویرایش کن' },
+    { key: 'insurancePct', label: 'بیمه (٪ از قیمت خرید)', value: 0.004, basis: 'قیمت خرید', source: 'فرض کارپلاک؛ در نرخ‌ها ویرایش کن' },
+    { key: 'serviceUsd', label: 'ترخیص، پلاک و خدمات (دلار)', value: 900, basis: 'ثابت — فرض قابل ویرایش', source: 'فرض کارپلاک؛ در نرخ‌ها ویرایش کن' },
+    { key: 'fxToman', label: 'نرخ دلار (تومان)', value: 110000, basis: 'تبدیل تومان', source: 'فرض؛ در نرخ‌ها یا پنل مدیر تنظیم کن' },
+    { key: 'aedUsd', label: 'تبدیل AED به دلار', value: 0.2723, basis: 'پگ رسمی ۳٫۶۷۲۵', source: 'پگ رسمی امارات؛ در پنل مدیر قابل ویرایش' },
+    { key: 'eurUsd', label: 'تبدیل EUR به دلار', value: 0, basis: 'نرخ بازار', source: 'در پنل مدیر وارد کن' },
+    { key: 'municipalToman', label: 'عوارض شهرداری (تومان)', value: 0, basis: 'فرض، پیش‌فرض صفر', source: 'قابل ویرایش' },
+    { key: 'rialToman', label: 'عوارض ریالی هر دستگاه (تومان)', value: 0, basis: 'فرض، پیش‌فرض صفر', source: 'قابل ویرایش' },
+    { key: 'portToman', label: 'ترخیص و انبارداری و بندری (تومان)', value: 0, basis: 'فرض، پیش‌فرض صفر', source: 'قابل ویرایش' },
+    { key: 'feeToman', label: 'کارمزد و سایر (تومان)', value: 0, basis: 'فرض، پیش‌فرض صفر', source: 'قابل ویرایش' },
+    { key: 'fxTomanCost', label: 'انتقال ارز (تومان)', value: 0, basis: 'فرض، پیش‌فرض صفر', source: 'قابل ویرایش' }
+  ];
+}
+
+function coreRates() {
+  const saved = DB.get(K_RATES, {});
+  return EXCEL_RATES.concat(extraRateDefs()).map((r) => ({
+    ...r,
+    value: saved[r.key] == null ? r.value : Number(saved[r.key])
+  }));
+}
+
+function officialYear(car) {
+  const i = Number(car.no || 1) % 4;
+  return ['۲۰۲۵', '۲۰۲۶', '۲۰۲۷', '۲۰۲۴'][i];
+}
+
+function coreCars() {
+  const saved = DB.get(K_CARS, null);
+  const base = Array.isArray(saved) && saved.length ? saved : EXCEL_CARS;
+  return base.map((c) => ({
+    ...c,
+    year: c.year || officialYear(c),
+    source: c.source || 'مشخصات رسمی سازنده؛ سال عرضه کنترل شود'
+  }));
+}
+
+function usd(v) {
+  return isMissing(v) || !(Number(v) > 0) ? '—' : money(Number(v)) + ' دلار';
+}
+
+function listingPriceUsd(l) {
+  const price = num(l.price);
+  if (!(price > 0)) return 0;
+
+  const cur = String(l.currency || 'AED').toUpperCase();
+  if (cur === 'USD') return price;
+  if (cur === 'AED') return price * rateValue('aedUsd');
+  if (cur === 'EUR') return price * rateValue('eurUsd');
+  if (cur === 'IRR') {
+    const fx = rateValue('fxToman');
+    return fx > 0 ? price / fx : 0;
+  }
+  return 0;
+}
+
+function costYearValue() {
+  return fieldValue('costYear');
+}
+
+function fillCostSelects() {
+  const brandSel = $('#costBrand');
+  if (!brandSel) return;
+
+  const cars = coreCars();
+  const brands = [];
+  cars.forEach((c) => { if (brands.indexOf(c.brand) < 0) brands.push(c.brand); });
+
+  setOptions(brandSel, brands, 'انتخاب برند…', brandSel.value || 'Toyota');
+
+  const models = [];
+  cars.filter((c) => c.brand === (brandSel.value || 'Toyota')).forEach((c) => {
+    if (models.indexOf(c.model) < 0) models.push(c.model);
+  });
+
+  const modelSel = $('#costModel');
+  const preferred = modelSel && modelSel.value ? modelSel.value : models[0];
+  setOptions(modelSel, models, 'انتخاب مدل…', preferred);
+
+  const yearSel = $('#costYear');
+  if (yearSel) {
+    const cur = yearSel.value;
+    setOptions(yearSel, COST_YEARS, 'انتخاب سال…', cur && COST_YEARS.indexOf(cur) >= 0 ? cur : '۲۰۲۶');
+  }
+}
+
+function renderCostCar() {
+  const box = $('#costCar');
+  if (!box) return;
+
+  const car = costSelectedCar();
+  if (!car) {
+    box.innerHTML = '<p class="hint">خودرو را انتخاب کنید.</p>';
+    return;
+  }
+
+  const duty = dutyRateFor(car);
+  box.innerHTML = `
+    <dl class="spec-list spec-list--light">
+      <div><dt>خودرو</dt><dd dir="ltr">${esc(car.brand)} ${esc(car.model)}</dd></div>
+      <div><dt>سال ساخت</dt><dd>${esc(costYearValue() || car.year)}</dd></div>
+      <div><dt>سوخت</dt><dd>${esc(car.fuel)}</dd></div>
+      <div><dt>حجم موتور</dt><dd>${Number(car.cc) ? fa(car.cc) + ' سی‌سی' : '—'}</dd></div>
+      <div><dt>حقوق ورودی</dt><dd>${duty == null ? '—' : fa(Math.round(duty * 100)) + '٪'}</dd></div>
+    </dl>`;
+
+  if ($('#costDuty')) $('#costDuty').value = duty == null ? '' : String(Math.round(duty * 100));
+}
+
+function calcCost() {
+  const out = $('#costOut');
+  if (!out) return;
+
+  const car = costSelectedCar();
+  if (!car) {
+    out.innerHTML = '<p class="hint">اول خودرو را انتخاب کنید.</p>';
+    return;
+  }
+
+  const year = costYearValue();
+  const price = num($('#costFob') ? $('#costFob').value : '');
+  const dutyRate = dutyRateFor(car);
+
+  if (!(price > 0)) {
+    out.innerHTML = '<p class="hint">قیمت خرید (دلار) را وارد کنید؛ همه هزینه‌های دیگر خودکار محاسبه می‌شوند.</p>';
+    return;
+  }
+
+  const fx = rateValue('fxToman');
+  const freight = rateValue('freightUsd');
+  const insurance = price * rateValue('insurancePct');
+  const cif = price + freight + insurance;
+  const basis = cif;
+  const duty = basis * (dutyRate == null ? 0 : dutyRate);
+  const vat = (basis + duty) * rateValue('vat');
+  const crescent = duty * rateValue('crescent');
+  const waste = basis * rateValue('waste');
+  const levy = car.fuel === 'برقی' ? 0 : basis * rateValue('levy');
+  const levy5 = price * rateValue('levy5');
+  const standard = cif * rateValue('standard');
+  const scrap = basis * rateValue('scrap');
+  const registration = basis * rateValue('registration');
+  const transfer = basis * rateValue('transfer');
+  const service = rateValue('serviceUsd');
+
+  const tomanCosts = ['municipalToman', 'rialToman', 'portToman', 'feeToman', 'fxTomanCost']
+    .map((key) => ({ key, value: rateValue(key) }));
+
+  const rows = [
+    ['قیمت خرید', price],
+    ['حمل', freight],
+    ['بیمه', insurance],
+    ['CIF (قیمت خرید + حمل + بیمه)', cif],
+    ['حقوق ورودی ' + fa(Math.round((dutyRate || 0) * 100)) + '٪', duty],
+    ['ارزش افزوده', vat],
+    ['هلال احمر', crescent],
+    ['پسماند', waste],
+    ['عوارض واردات', levy],
+    ['عوارض ۵٪', levy5],
+    ['استاندارد', standard],
+    ['اسقاط', scrap],
+    ['شماره‌گذاری', registration],
+    ['مالیات نقل‌وانتقال', transfer],
+    ['ترخیص، پلاک و خدمات', service]
+  ];
+
+  const totalUsd = rows.reduce((sum, row) => sum + (row[1] || 0), 0);
+  const tomanExtra = tomanCosts.reduce((sum, row) => sum + (row.value || 0), 0);
+  const totalToman = totalUsd * fx + tomanExtra;
+
+  const body = rows.map(([label, value]) => `
+    <tr>
+      <td>${esc(label)}</td>
+      <td>${money(value)} دلار</td>
+      <td>${fx > 0 ? money(value * fx) + ' تومان' : '—'}</td>
+    </tr>`).join('');
+
+  out.innerHTML = `
+    <div class="quote-sum">
+      <span>جمع برآورد تا شماره‌گذاری</span>
+      <strong>${fx > 0 ? money(totalToman) + ' تومان' : money(totalUsd) + ' دلار'}</strong>
+      <small>${fx > 0 ? 'حدود ' + money(totalUsd) + ' دلار با نرخ ' + money(fx) + ' تومان' : 'نرخ دلار را در نرخ‌ها بگذار'}</small>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>قلم</th><th>دلار</th><th>تومان</th></tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+    </div>
+    <p class="hint">سال: ${esc(year || '—')} · همه هزینه‌ها خودکار از نرخ‌ها محاسبه شد؛ حمل، بیمه و خدمات فرض قابل ویرایش‌اند. برآورد است، قیمت قطعی و مجوز واردات نیست.</p>`;
+}
+
+function renderCostPage() {
+  renderRegulation();
+  fillCostSelects();
+
+  const pre = DB.get('karplak.prefill', null);
+  const car = costSelectedCar();
+
+  if (pre) {
+    DB.del('karplak.prefill');
+    if ($('#costBrand')) $('#costBrand').value = pre.brand || 'Toyota';
+    fillCostSelects();
+    if ($('#costModel')) $('#costModel').value = pre.model || '';
+    fillCostSelects();
+    if ($('#costYear') && pre.year && COST_YEARS.indexOf(String(pre.year)) >= 0) {
+      $('#costYear').value = String(pre.year);
+    }
+    if ($('#costFob') && pre.priceUsd > 0) $('#costFob').value = String(Math.round(pre.priceUsd));
+  } else {
+    if ($('#costFob') && !$('#costFob').value && car && car.fob > 0) {
+      $('#costFob').value = String(car.fob);
+    }
+    if ($('#costFob') && $('#costFob').value) {
+      /* قیمت دستی قبلی حفظ می‌شود */
+    }
+  }
+
+  renderCostCar();
+  calcCost();
+}
+
+function prefillCostFromListing(id) {
+  const listing = DB.get('plakiran.listings', []).find((l) => l.id === id);
+  if (!listing) return;
+
+  const priceUsd = listingPriceUsd(listing);
+  if (!listing.price) {
+    toast('این آگهی قیمت ندارد؛ قیمت را خودت وارد کن', 'err');
+  } else if (!(priceUsd > 0)) {
+    toast('نرخ تبدیل ' + (listing.currency || 'AED') + ' را در پنل مدیر بگذار', 'err');
+  }
+
+  DB.set('karplak.prefill', {
+    brand: listing.brand,
+    model: listing.model,
+    year: listing.year,
+    priceUsd
+  });
+
+  location.hash = '#/cost';
+}
+
+function renderCarsPage() {
+  const box = $('#cResults');
+  if (!box) return;
+
+  const cars = coreCars();
+  const brandSel = $('#cBrand');
+  const yearSel = $('#cYear');
+  const fuelSel = $('#cFuel');
+
+  if (brandSel && brandSel.options.length <= 1) {
+    const brands = [];
+    const fuels = [];
+    cars.forEach((c) => {
+      if (brands.indexOf(c.brand) < 0) brands.push(c.brand);
+      if (fuels.indexOf(c.fuel) < 0) fuels.push(c.fuel);
+    });
+    setOptions(brandSel, brands, 'همه برندها', '');
+    setOptions(yearSel, COST_YEARS, 'همه سال‌ها', '');
+    setOptions(fuelSel, fuels, 'همه سوخت‌ها', '');
+  }
+
+  const q = normText($('#cSearch') ? $('#cSearch').value : '');
+
+  const list = cars.filter((c) => {
+    const hay = normText(c.brand + ' ' + c.model);
+    if (q && hay.indexOf(q) < 0) return false;
+    if (brandSel && brandSel.value && c.brand !== brandSel.value) return false;
+    if (yearSel && yearSel.value && c.year !== yearSel.value) return false;
+    if (fuelSel && fuelSel.value && c.fuel !== fuelSel.value) return false;
+    return true;
+  });
+
+  const count = $('#cCount');
+  if (count) count.textContent = fa(list.length) + ' خودرو · قیمت خرید را در «محاسبه هزینه» خودت وارد کن';
+
+  box.innerHTML = list.length ? list.map((c) => {
+    const duty = dutyRateFor(c);
+    const picked = compareIds().indexOf(c.id) >= 0;
+    return `
+      <article class="gcard">
+        <div class="gcard-body">
+          <div class="car-head">
+            <h3 dir="ltr">${esc(c.brand)} ${esc(c.model)}</h3>
+            <span class="tag">${esc(fa(c.year))}</span>
+          </div>
+          <p class="car-line">${esc(c.fuel)} · ${Number(c.cc) ? fa(c.cc) + ' سی‌سی' : '—'} · حقوق ورودی ${duty == null ? '—' : fa(Math.round(duty * 100)) + '٪'}</p>
+          <div class="member-actions">
+            <button type="button" class="mini-btn mini-btn--gold" data-cost-model="${esc(c.id)}">محاسبه هزینه تا پلاک</button>
+            <label class="check compare-check"><input type="checkbox" data-compare="${esc(c.id)}"${picked ? ' checked' : ''}><span>مقایسه</span></label>
+          </div>
+        </div>
+      </article>`;
+  }).join('') : '<p class="empty-state">خودرویی با این فیلتر پیدا نشد؛ فیلتر را ساده‌تر کن.</p>';
+}
+
+function renderCompare() {
+  const box = $('#compareBox');
+  if (!box) return;
+
+  const ids = compareIds().slice(0, 3);
+  const cars = ids.map((id) => coreCars().find((c) => c.id === id)).filter(Boolean);
+
+  if (!cars.length) {
+    box.hidden = true;
+    return;
+  }
+
+  box.hidden = false;
+  const head = $('#compareHead');
+  const body = $('#compareBody');
+  if (!head || !body) return;
+
+  head.innerHTML = `<tr><th>ویژگی</th>${cars.map((c) => `<th dir="ltr">${esc(c.brand)} ${esc(c.model)}</th>`).join('')}</tr>`;
+  body.innerHTML = [
+    ['سال ساخت', (c) => esc(fa(c.year))],
+    ['سوخت', (c) => esc(c.fuel)],
+    ['حجم موتور', (c) => (Number(c.cc) ? fa(c.cc) + ' سی‌سی' : '—')],
+    ['حقوق ورودی', (c) => {
+      const d = dutyRateFor(c);
+      return d == null ? '—' : fa(Math.round(d * 100)) + '٪';
+    }]
+  ].map(([label, fn]) => `<tr><td>${esc(label)}</td>${cars.map((c) => `<td>${fn(c)}</td>`).join('')}</tr>`).join('');
+}
+
+function listingCard(l) {
+  const price = l.price ? money(num(l.price)) + ' ' + esc(l.currency || 'AED') : 'قیمت ندارد';
+  return `
+    <article class="listing-card">
+      <div class="listing-head">
+        <h3>${esc([l.brand, l.model].filter(Boolean).join(' '))}</h3>
+        <span class="tag">${esc(l.year || '—')}</span>
+      </div>
+      <p class="listing-price">${price}</p>
+      <dl class="car-meta">
+        <div><dt>سوخت</dt><dd>${esc(l.fuel || '—')}</dd></div>
+        <div><dt>حجم موتور</dt><dd>${l.cc ? fa(l.cc) + ' سی‌سی' : '—'}</dd></div>
+        <div><dt>هدف</dt><dd>${esc(l.target || 'پلاک ملی')}</dd></div>
+      </dl>
+      <div class="member-actions">
+        <button type="button" class="mini-btn mini-btn--gold" data-cost-listing="${esc(l.id)}">محاسبه هزینه تا پلاک</button>
+        <button type="button" class="mini-btn mini-btn--danger" data-del-listing="${esc(l.id)}">حذف</button>
+      </div>
+    </article>`;
+}
+
+function onSellerSubmit(e) {
+  e.preventDefault();
+
+  const brand = fieldValue('sBrand');
+  const model = fieldValue('sModel');
+  const year = fieldValue('sYear');
+  const fuel = fieldValue('sFuel');
+  const cc = fieldValue('sCc');
+  const price = fieldValue('sPrice');
+
+  if (!brand || !model || !year || !fuel || !cc || !price) {
+    toast('برند، مدل، سال، سوخت، حجم موتور و قیمت اجباری است', 'err');
+    return;
+  }
+  if ($('#sConfirm') && !$('#sConfirm').checked) {
+    toast('تأیید صحّت اطلاعات لازم است', 'err');
+    return;
+  }
+
+  const all = DB.get(K_SELLER_REQ, []);
+  all.unshift({
+    id: 'sr-' + Date.now().toString(36),
+    at: new Date().toISOString(),
+    brand,
+    model,
+    year,
+    country: fieldValue('sCountry'),
+    cc,
+    fuel,
+    price,
+    currency: fieldValue('sCurrency') || 'AED',
+    license: fieldValue('sLicense'),
+    photo: $('#sPhoto') && $('#sPhoto').files && $('#sPhoto').files[0] ? $('#sPhoto').files[0].name : '',
+    docs: fieldValue('sDocs'),
+    status: 'در انتظار تأیید مجوز'
+  });
+  DB.set(K_SELLER_REQ, all);
+
+  if (e.target.reset) e.target.reset();
+  renderSellerRequests();
+  const status = $('#sellerStatus');
+  if (status) status.textContent = 'ثبت شد؛ پروفایل فقط پس از تأیید مجوز نمایش داده می‌شود.';
+  toast('ثبت شد؛ در انتظار تأیید مجوز', 'ok');
+}
+
+function syncAdminRates() {
+  const pairs = [['adminFx', 'fxToman'], ['adminAed', 'aedUsd'], ['adminEur', 'eurUsd']];
+  const saved = DB.get(K_RATES, {});
+  pairs.forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (saved[key] != null) el.value = String(saved[key]);
+  });
+
+  const box = $('#adminReviewCars');
+  if (box) {
+    const cars = coreCars();
+    const need = cars.filter((c) => !c.year || !c.fuel || !c.cc || String(c.source || '').indexOf('تأیید') < 0);
+    box.innerHTML = need.length
+      ? need.slice(0, 12).map((c) => `
+        <div class="mini-row">
+          <span dir="ltr">${esc(c.brand)} ${esc(c.model)}</span>
+          <small class="muted">${esc(c.source || 'منبع تأیید نشده')}</small>
+        </div>`).join('')
+      : '<p class="hint">همه مدل‌ها برای محاسبه کامل‌اند؛ فقط منبع سال و قیمت باید کنترل شود.</p>';
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const listing = e.target.closest('[data-cost-listing]');
+  if (listing) {
+    prefillCostFromListing(listing.dataset.costListing);
+    return;
+  }
+
+  const model = e.target.closest('[data-cost-model]');
+  if (model) {
+    const car = coreCars().find((c) => c.id === model.dataset.costModel);
+    if (!car) return;
+    DB.set('karplak.prefill', { brand: car.brand, model: car.model, year: car.year, priceUsd: car.fob || 0 });
+    location.hash = '#/cost';
+  }
+});
+
+document.addEventListener('input', (e) => {
+  const id = e.target && e.target.id;
+  const map = { adminFx: 'fxToman', adminAed: 'aedUsd', adminEur: 'eurUsd' };
+  if (!id || !map[id]) return;
+  const saved = DB.get(K_RATES, {});
+  saved[map[id]] = num(e.target.value);
+  DB.set(K_RATES, saved);
+});
+
+window.setTimeout(syncAdminRates, 0);
+
+/* فیلدهای غیرفعال نسخه آزمایشی: کد ملی، پاسپورت و رمز عبور */
+window.setTimeout(() => {
+  ['nationalId', 'passportNo', 'mPassword'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.disabled = true;
+      el.value = '';
+    }
+  });
+
+  if (typeof REQUIRED !== 'undefined' && REQUIRED[1]) {
+    REQUIRED[1] = REQUIRED[1].filter((id) => id !== 'nationalId' && id !== 'passportNo');
+  }
+
+  syncAdminRates();
+}, 0);

@@ -1718,3 +1718,14 @@ section[id], .view >section, .block{scroll-margin-top:84px}
   .nav-group.is-open:hover .nav-sub{display:grid}
   .nav-sub a{min-height:42px;display:flex;align-items:center}
 }
+
+
+/* نوار بالای سایت: نسخه آزمایشی، غیررسمی */
+.demo-flag{
+  display:block;text-align:center;
+  font-size:.8rem;font-weight:700;letter-spacing:0;
+  color:#241A08;background:linear-gradient(90deg,var(--gold-2),var(--gold));
+  padding:.4rem .8rem;
+}
+.demo-off{font-weight:600;font-size:.72rem;color:var(--text-2)}
+.input:disabled{background:#F2F4F7;color:#98A2B3;cursor:not-allowed;opacity:1}

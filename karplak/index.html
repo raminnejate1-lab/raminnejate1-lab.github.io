@@ -9,12 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
+
+<div class="demo-flag" role="note">نسخه آزمایشی، غیررسمی</div>
 
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
@@ -374,12 +376,12 @@
                 <input class="input" id="customerName" name="customerName" type="text" autocomplete="name" placeholder="مثال: محمد رضایی">
               </div>
               <div class="field">
-                <label for="nationalId">کد ملی <em>*</em></label>
-                <input class="input" id="nationalId" name="nationalId" type="text" inputmode="numeric" maxlength="10" placeholder="۱۰ رقم">
+                <label for="nationalId">کد ملی <span class="demo-off">(در نسخه آزمایشی غیرفعال)</span></label>
+                <input class="input" id="nationalId" name="nationalId" type="text" inputmode="numeric" maxlength="10" placeholder="۱۰ رقم" disabled>
               </div>
               <div class="field">
-                <label for="passportNo">شماره پاسپورت</label>
-                <input class="input" id="passportNo" name="passportNo" type="text" placeholder="برای مالک غیرایرانی">
+                <label for="passportNo">شماره پاسپورت <span class="demo-off">(در نسخه آزمایشی غیرفعال)</span></label>
+                <input class="input" id="passportNo" name="passportNo" type="text" placeholder="برای مالک غیرایرانی" disabled>
               </div>
               <div class="field">
                 <label for="phone">شماره موبایل <em>*</em></label>
@@ -735,23 +737,19 @@
       <div class="regulation-bar" id="regulationBar"></div>
 
       <section class="block">
-        <header class="block-head"><h2>۱) انتخاب خودرو</h2><p>برند، مدل و سال از بانک خودرو.</p></header>
+        <header class="block-head"><h2>۱) انتخاب خودرو</h2><p>برند و مدل از بانک خودرو، سال از ۲۰۲۰ تا ۲۰۲۷.</p></header>
         <div class="grid grid--3">
-          <div class="field"><label for="costBrand">برند</label><select class="input" id="costBrand"></select></div>
-          <div class="field"><label for="costModel">مدل / تیپ</label><select class="input" id="costModel"></select></div>
-          <div class="field"><label for="costYear">سال ساخت</label><select class="input" id="costYear"></select></div>
+          <div class="field"><label for="costBrand">برند <em>*</em></label><select class="input" id="costBrand"></select></div>
+          <div class="field"><label for="costModel">مدل / تیپ <em>*</em></label><select class="input" id="costModel"></select></div>
+          <div class="field"><label for="costYear">سال ساخت <em>*</em></label><select class="input" id="costYear"></select></div>
         </div>
         <div class="cost-car" id="costCar"></div>
       </section>
 
       <section class="block">
-        <header class="block-head"><h2>۲) هزینه‌های پایه</h2><p>هر خانه خالی یعنی «نیازمند استعلام»؛ عدد از پیش گذاشته نشده.</p></header>
-        <div class="grid grid--3">
-          <div class="field"><label for="costFob">FOB (دلار)</label><input class="input" id="costFob" type="text" inputmode="numeric" placeholder="نیازمند استعلام"></div>
-          <div class="field"><label for="costFreight">حمل (دلار)</label><input class="input" id="costFreight" type="text" inputmode="numeric" placeholder="خالی = نیازمند استعلام"></div>
-          <div class="field"><label for="costInsurance">بیمه (دلار)</label><input class="input" id="costInsurance" type="text" inputmode="numeric" placeholder="خالی = نیازمند استعلام"></div>
-          <div class="field"><label for="costCustomsValue">ارزش گمرکی اعلام‌شده (دلار، اختیاری)</label><input class="input" id="costCustomsValue" type="text" inputmode="numeric" placeholder="خالی = مبنای CIF"></div>
-          <div class="field"><label for="costRate">نرخ دلار (تومان)</label><input class="input" id="costRate" type="text" inputmode="numeric" placeholder="نیازمند استعلام"></div>
+        <header class="block-head"><h2>۲) قیمت خرید</h2><p>فقط قیمت خرید به دلار؛ همه هزینه‌ها خودکار از نرخ‌ها محاسبه می‌شود.</p></header>
+        <div class="grid grid--2">
+          <div class="field"><label for="costFob">قیمت خرید (دلار) <em>*</em></label><input class="input" id="costFob" type="text" inputmode="numeric" placeholder="مثال: ۴۸۰۰۰"></div>
           <div class="field"><label for="costDuty">نرخ حقوق ورودی (٪)</label><input class="input" id="costDuty" type="text" readonly></div>
         </div>
         <details class="rates-box">
@@ -761,17 +759,12 @@
             <button type="button" class="mini-btn" id="ratesReset">نرخ‌های پیش‌فرض فایل</button>
             <label class="mini-btn file-btn">بارگذاری نرخ‌ها (CSV)<input type="file" id="ratesUpload" accept=".csv,text/csv" hidden></label>
           </div>
-          <p class="hint">فایل اکسل را با فرمت CSV ذخیره کنید: ستون اول کلید نرخ (مثل petrol2000 یا ارزش افزوده) و ستون دوم مقدار. مقدارها اعشاری‌اند (۰٫۴ = ۴۰٪).</p>
+          <p class="hint">ستون اول کلید نرخ (مثل petrol2000) و ستون دوم مقدار؛ مقدارها اعشاری‌اند (۰٫۴ = ۴۰٪). هزینه حمل، بیمه، خدمات و نرخ ارز هم از همین‌جا می‌آید.</p>
         </details>
       </section>
 
       <section class="block">
-        <header class="block-head"><h2>۳) هزینه‌های تومانی</h2><p>این چهار قلم در فایل نرخ تأییدشده ندارند؛ خودت وارد کن یا خالی بگذار تا برآورد «ناقص» بماند.</p></header>
-        <div class="grid grid--2" id="otherGrid"></div>
-      </section>
-
-      <section class="block">
-        <header class="block-head"><h2>۴) برآورد</h2><p>ریزبه‌ریز تا شماره‌گذاری به دلار و تومان.</p></header>
+        <header class="block-head"><h2>۳) برآورد</h2><p>ریزبه‌ریز تا شماره‌گذاری به دلار و تومان.</p></header>
         <div class="filter-row">
           <button type="button" class="btn btn-gold" id="costCalc">محاسبه برآورد</button>
           <button type="button" class="mini-btn" id="costPrint">چاپ برآورد</button>
@@ -814,11 +807,11 @@
           <form id="sellerForm" class="grid grid--2">
             <div class="field"><label for="sBrand">Brand / برند <em>*</em></label><input class="input" id="sBrand" type="text" dir="ltr"></div>
             <div class="field"><label for="sModel">Model / مدل <em>*</em></label><input class="input" id="sModel" type="text" dir="ltr"></div>
-            <div class="field"><label for="sYear">Year / سال</label><input class="input" id="sYear" type="text" inputmode="numeric"></div>
+            <div class="field"><label for="sYear">سال ساخت <em>*</em></label><select class="input" id="sYear"></select></div>
             <div class="field"><label for="sCountry">Country / کشور</label><input class="input" id="sCountry" type="text"></div>
-            <div class="field"><label for="sCc">Engine / حجم موتور</label><input class="input" id="sCc" type="text" inputmode="numeric"></div>
-            <div class="field"><label for="sFuel">Fuel / سوخت</label><select class="input" id="sFuel"><option value="">—</option><option>بنزینی</option><option>هیبرید</option><option>برقی</option><option>دیزلی</option></select></div>
-            <div class="field"><label for="sPrice">Price / قیمت</label><input class="input" id="sPrice" type="text" inputmode="numeric"></div>
+            <div class="field"><label for="sCc">حجم موتور (سی‌سی) <em>*</em></label><input class="input" id="sCc" type="text" inputmode="numeric"></div>
+            <div class="field"><label for="sFuel">نوع سوخت <em>*</em></label><select class="input" id="sFuel"><option value="">—</option><option>بنزینی</option><option>هیبرید</option><option>برقی</option><option>دیزلی</option></select></div>
+            <div class="field"><label for="sPrice">قیمت <em>*</em></label><input class="input" id="sPrice" type="text" inputmode="numeric"></div>
             <div class="field"><label for="sCurrency">Currency / ارز</label><select class="input" id="sCurrency"><option>AED</option><option>USD</option><option>EUR</option><option>IRR</option></select></div>
             <div class="field"><label for="sLicense">License / مجوز</label><input class="input" id="sLicense" type="text" dir="ltr"></div>
             <div class="field"><label for="sPhoto">Photo / عکس</label><input class="input" id="sPhoto" type="file" accept="image/*"></div>
@@ -1754,8 +1747,8 @@
               <input class="input" id="mPhone" type="tel" dir="ltr" maxlength="16" placeholder="+971 50 123 4567 یا 09121234567">
             </div>
             <div class="field">
-              <label for="mPassword">رمز عبور (برای حساب آنلاین)</label>
-              <input class="input" id="mPassword" type="password" dir="ltr" autocomplete="new-password" placeholder="حداقل ۶ کاراکتر">
+              <label for="mPassword">رمز عبور <span class="demo-off">(در نسخه آزمایشی غیرفعال)</span></label>
+              <input class="input" id="mPassword" type="password" dir="ltr" autocomplete="new-password" placeholder="در نسخه آزمایشی غیرفعال" disabled>
             </div>
             <div class="field">
               <label for="mEmail">ایمیل</label>
@@ -1905,6 +1898,19 @@
         <button type="button" class="btn btn-ghost btn-sm" id="adminClear">پاک کردن همه</button>
         <span class="admin-count" id="adminCount"></span>
       </div>
+
+      <div class="grid grid--3">
+        <div class="field"><label for="adminFx">نرخ دلار (تومان)</label><input class="input" id="adminFx" type="text" inputmode="numeric"></div>
+        <div class="field"><label for="adminAed">تبدیل AED به دلار</label><input class="input" id="adminAed" type="text" inputmode="decimal"></div>
+        <div class="field"><label for="adminEur">تبدیل EUR به دلار</label><input class="input" id="adminEur" type="text" inputmode="decimal"></div>
+      </div>
+      <p class="hint">این نرخ‌ها برای تبدیل قیمت آگهی‌هایی است که ارزشان دلار نیست؛ فقط پنل مدیر.</p>
+
+      <section class="block">
+        <header class="block-head"><h2>مدل‌های نیازمند بررسی</h2><p>مدلی که سال، سوخت یا حجم موتور تأییدشده ندارد در محاسبه نمایش داده نمی‌شود و فهرستش اینجاست.</p></header>
+        <div class="mini-list" id="adminReviewCars"></div>
+        <p class="hint">فقط پنل مدیر؛ این بخش در منو و صفحه‌های مشتری دیده نمی‌شود.</p>
+      </section>
       <div class="table-wrap">
         <table class="table table--admin">
           <thead>
@@ -2004,6 +2010,6 @@
   </div>
 </noscript>
 
-<script src="app.js?v=11" defer></script>
+<script src="app.js?v=12" defer></script>
 </body>
 </html>
