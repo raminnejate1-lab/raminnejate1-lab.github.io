@@ -6637,3 +6637,15 @@ window.setTimeout(() => {
 
   syncAdminRates();
 }, 0);
+
+
+document.addEventListener('change', (e) => {
+  const id = e.target && e.target.id;
+  if (id !== 'costBrand' && id !== 'costModel' && id !== 'costYear') return;
+  renderCostCar();
+  calcCost();
+});
+
+document.addEventListener('input', (e) => {
+  if (e.target && e.target.id === 'costFob') calcCost();
+});
