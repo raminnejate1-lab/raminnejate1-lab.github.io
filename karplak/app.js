@@ -6853,7 +6853,11 @@ function calcCost() {
       <td>${fx > 0 ? money(value * fx) + ' تومان' : '—'}</td>
     </tr>`).join('');
 
-  const note = FX.userMarket
+  const fieldMarket = num($('#costFxMarket') ? $('#costFxMarket').value : '');
+  const baseMarket = FX.fetched ? FX.market : (fxAdminMarket() ? fxAdminMarket().value : 0);
+  const userEdited = fieldMarket > 0 && baseMarket > 0 && fieldMarket !== baseMarket;
+
+  const note = userEdited
     ? 'نرخ واردشده توسط شما: ' + money(fxMarket) + ' تومان · بر پایه ' + (FX.fetched ? 'منبع TGJU، تاریخ ' + esc(FX.at) + (FX.isToday ? ' (امروز)' : '') : 'نرخ ثبت‌شده مدیر')
     : (FX.fetched
       ? 'منبع: TGJU · نرخ پایانی بازار آزاد ' + money(fxMarket) + ' تومان · تاریخ نرخ: ' + esc(FX.at) + (FX.isToday ? ' (امروز)' : '') + ' · ساعت دریافت: ' + new Date().toLocaleTimeString('fa-IR')
