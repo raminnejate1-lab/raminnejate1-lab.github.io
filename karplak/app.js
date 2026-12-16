@@ -6675,7 +6675,7 @@ function fxSaved() {
 function fxAdminMarket() {
   const saved = fxSaved();
   if (saved && saved.market > 0) return { value: Number(saved.market), at: saved.at || 'بدون تاریخ' };
-  return { value: 287000, at: '۲۳ آذر ۱۴۰۵' };
+  return null;
 }
 
 function fxAdminCustoms() {
@@ -6687,7 +6687,27 @@ function fxAdminCustoms() {
 function fxMarketValue() {
   const el = $('#costFxMarket');
   const v = el ? num(el.value) : 0;
-  return v > 0 ? v : FX.market || fxAdminMarket().value;
+  if (v > 0) return v;
+  if (FX.market) return FX.market;
+  const admin = fxAdminMarket();
+  return admin ? admin.value : 0;
+}
+
+function todayFaDate() {
+  try {
+    const parts = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+    const get = (t) => (parts.find((p) => p.type === t) || {}).value || '';
+    return [get('year'), get('month'), get('day')].map((v) => toLatin(v).replace(/[^\d]/g, '')).join('/');
+  } catch (e) {
+    return '';
+  }
+}
+
+function sameFaDate(a, b) {
+  const norm = (v) => toLatin(String(v || '')).replace(/[^\d]/g, '');
+  const x = norm(a);
+  const y = norm(b);
+  return Boolean(x) && x === y;
 }
 
 function fxCustomsValue() {
@@ -6702,15 +6722,19 @@ function renderFxNote(text) {
 }
 
 async function loadFxRate() {
-  if (!FX.market) {
-    const admin = fxAdminMarket();
+  const admin = fxAdminMarket();
+  FX.customs = fxAdminCustoms();
+  FX.adminAt = admin ? admin.at : '';
+  if ($('#costFxCustoms') && !$('#costFxCustoms').value) $('#costFxCustoms').value = String(FX.customs);
+
+  if (!FX.market && admin) {
     FX.market = admin.value;
-    FX.customs = fxAdminCustoms();
     if ($('#costFxMarket') && !$('#costFxMarket').value) $('#costFxMarket').value = String(admin.value);
-    if ($('#costFxCustoms') && !$('#costFxCustoms').value) $('#costFxCustoms').value = String(FX.customs);
   }
 
-  renderFxNote('نرخ بازار آزاد در حال دریافت… (منبع: TGJU)');
+  renderFxNote(admin && !FX.userMarket
+    ? 'آخرین نرخ ثبت‌شده توسط مدیر: ' + money(admin.value) + ' تومان · تاریخ: ' + admin.at + ' (نرخ امروز نیست) · در حال دریافت نرخ تازه…'
+    : 'نرخ بازار آزاد در حال دریافت… (منبع: TGJU)');
 
   try {
     const res = await fetch('https://api.tgju.org/v1/market/indicator/summary-table-data/price_dollar_rl', { cache: 'no-store' });
@@ -6718,26 +6742,40 @@ async function loadFxRate() {
     const row = data && Array.isArray(data.data) ? data.data[0] : null;
     if (!row) throw new Error('empty');
 
-    const toman = Math.round(num(row[1]) / 10);
+    /* ستون‌های TGJU: بازگشایی، کمترین، بیشترین، پایانی، تغییر، درصد، تاریخ میلادی، تاریخ شمسی */
+    const toman = Math.round(num(row[3]) / 10);
     if (!(toman > 0)) throw new Error('bad price');
 
+    const date = toStr(row[7]);
     FX.fetched = true;
     FX.source = 'TGJU';
-    FX.at = row[7] ? fa(toStr(row[7])) : '';
+    FX.at = date ? fa(toLatin(date).replace(/[^\d\/]/g, '')) : '';
+    FX.isToday = sameFaDate(date, todayFaDate());
     FX.market = toman;
 
     const market = $('#costFxMarket');
     if (market && !FX.userMarket) market.value = String(toman);
 
-    renderFxNote('منبع: TGJU · تاریخ نرخ: ' + (FX.at || '—') + ' · ساعت دریافت: ' + new Date().toLocaleTimeString('fa-IR'));
+    renderFxNote(
+      'منبع: TGJU · نرخ پایانی بازار آزاد: ' + money(toman) + ' تومان · تاریخ نرخ: ' + (FX.at || '—') +
+      (FX.isToday ? ' (امروز)' : '') + ' · ساعت دریافت: ' + new Date().toLocaleTimeString('fa-IR')
+    );
     calcCost();
   } catch (err) {
     FX.fetched = false;
-    const admin = fxAdminMarket();
-    FX.market = admin.value;
-    if ($('#costFxMarket') && !$('#costFxMarket').value) $('#costFxMarket').value = String(admin.value);
+    if (!FX.market) {
+      if ($('#costFxMarket') && !$('#costFxMarket').value) $('#costFxMarket').value = '';
+      renderFxNote('دریافت خودکار قطع شد و نرخ ثبت‌شده‌ای از مدیر نیست؛ نرخ بازار آزاد را وارد کن (هیچ نرخی حدس زده نمی‌شود).');
+      calcCost();
+      return;
+    }
 
-    renderFxNote('دریافت خودکار قطع شد · آخرین نرخ ثبت‌شده توسط مدیر: ' + money(admin.value) + ' تومان · تاریخ: ' + admin.at + ' (نرخ امروز نیست)');
+    if ($('#costFxMarket') && !FX.userMarket) $('#costFxMarket').value = String(FX.market);
+    renderFxNote(
+      admin && !FX.userMarket
+        ? 'دریافت خودکار قطع شد · آخرین نرخ ثبت‌شده توسط مدیر: ' + money(admin.value) + ' تومان · تاریخ: ' + admin.at + ' (نرخ امروز نیست)'
+        : 'دریافت خودکار قطع شد · نرخ واردشده توسط شما: ' + money(FX.market) + ' تومان'
+    );
     calcCost();
   }
 }
@@ -6812,14 +6850,22 @@ function calcCost() {
     <tr>
       <td>${esc(label)}</td>
       <td>${money(value)} دلار</td>
-      <td>${money(value * fx)} تومان</td>
+      <td>${fx > 0 ? money(value * fx) + ' تومان' : '—'}</td>
     </tr>`).join('');
+
+  const note = FX.userMarket
+    ? 'نرخ واردشده توسط شما: ' + money(fxMarket) + ' تومان · بر پایه ' + (FX.fetched ? 'منبع TGJU، تاریخ ' + esc(FX.at) + (FX.isToday ? ' (امروز)' : '') : 'نرخ ثبت‌شده مدیر')
+    : (FX.fetched
+      ? 'منبع: TGJU · نرخ پایانی بازار آزاد ' + money(fxMarket) + ' تومان · تاریخ نرخ: ' + esc(FX.at) + (FX.isToday ? ' (امروز)' : '') + ' · ساعت دریافت: ' + new Date().toLocaleTimeString('fa-IR')
+      : (fxMarket > 0
+        ? 'دریافت خودکار قطع شد · آخرین نرخ ثبت‌شده توسط مدیر: ' + money(fxMarket) + ' تومان · تاریخ: ' + esc(FX.adminAt || '—') + ' (نرخ امروز نیست)'
+        : 'دریافت خودکار قطع شد و نرخ ثبت‌شده‌ای از مدیر نیست؛ نرخ بازار آزاد را وارد کن'));
 
   out.innerHTML = `
     <div class="quote-sum">
       <span>جمع برآورد تا شماره‌گذاری</span>
       <strong>${money(totalToman)} تومان</strong>
-      <small>حدود ${money(totalUsd)} دلار · خرید و حمل با نرخ ${money(fxMarket)} · گمرک با نرخ ${money(fxCustoms)}</small>
+      <small>حدود ${money(totalUsd)} دلار · خرید و حمل با نرخ ${fxMarket > 0 ? money(fxMarket) : '—'} · گمرک با نرخ ${money(fxCustoms)}</small>
     </div>
     <div class="table-wrap">
       <table class="table">
@@ -6831,7 +6877,7 @@ function calcCost() {
       </table>
     </div>
     <p class="hint">
-      نرخ خرید و حمل: ${FX.fetched ? 'بازار آزاد ' + money(fxMarket) + ' از TGJU · ' + esc(FX.at) : 'آخرین نرخ مدیر ' + money(fxMarket) + ' · ' + esc(fxAdminMarket().at) + ' (نرخ امروز نیست)'} ·
+      نرخ خرید و حمل: ${note} ·
       نرخ گمرکی: ${money(fxCustoms)} (پیش‌فرض ۱۳۱٬۰۰۰، قابل تغییر).
       حمل، بیمه و خدمات فرض قابل ویرایش‌اند؛ برآورد است، قیمت قطعی و مجوز واردات نیست.
     </p>`;
@@ -6877,7 +6923,7 @@ document.addEventListener('input', (e) => {
     const v = num(e.target.value);
     if (v > 0) {
       FX.market = v;
-      renderFxNote('نرخ واردشده توسط شما: ' + money(v) + ' تومان · بر پایه نرخ بازار آزاد ' + (FX.fetched ? 'TGJU (' + esc(FX.at) + ')' : 'ثبت‌شده توسط مدیر (' + esc(fxAdminMarket().at) + ')'));
+      renderFxNote('نرخ واردشده توسط شما: ' + money(v) + ' تومان · بر پایه ' + (FX.fetched ? 'منبع TGJU، تاریخ ' + esc(FX.at) + (FX.isToday ? ' (امروز)' : '') : 'نرخ ثبت‌شده مدیر'));
     }
     calcCost();
   }
@@ -6904,9 +6950,7 @@ window.setTimeout(() => {
     if (saved.market > 0 && $('#adminFx')) $('#adminFx').value = String(saved.market);
     if (saved.at && $('#adminFxDate')) $('#adminFxDate').value = saved.at;
     if (saved.customs > 0 && $('#adminFxCustoms')) $('#adminFxCustoms').value = String(saved.customs);
-  } else if ($('#adminFx')) {
-    $('#adminFx').value = '287000';
-    $('#adminFxDate').value = '۱۴۰۵/۰۹/۲۳';
+  } else if ($('#adminFxCustoms')) {
     $('#adminFxCustoms').value = '131000';
   }
 }, 0);
